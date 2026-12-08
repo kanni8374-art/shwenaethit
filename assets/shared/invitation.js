@@ -236,7 +236,9 @@
   function initParticles() {
     const canvas = document.getElementById('particleCanvas');
     if (!canvas) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const ctx = canvas.getContext('2d');
+    if (!ctx) return;
     let W = canvas.width = window.innerWidth;
     let H = canvas.height = window.innerHeight;
     window.addEventListener('resize', () => {
@@ -244,9 +246,10 @@
       H = canvas.height = window.innerHeight;
     });
 
-    const mode = cfg.particleMode || 'gold_butterflies';
-    const colors = cfg.particleColors || ['#D4AF37', '#F3D98B', '#FFF3C4'];
-    const count = mode.includes('stars') ? 48 : 30;
+    const silver = document.body.dataset.effect === 'silver' || document.body.dataset.design === 'wedding-09';
+    const mode = cfg.particleMode || (silver ? 'silver_butterflies' : 'gold_butterflies');
+    const colors = cfg.particleColors || (silver ? ['#bccce2','#e9f2ff','#a4b8d6'] : ['#D4AF37', '#F3D98B', '#FFF3C4']);
+    const count = window.innerWidth < 700 ? 18 : 28;
     const items = [];
 
     for (let i = 0; i < count; i++) {
@@ -260,7 +263,7 @@
         va: (Math.random() - 0.5) * 0.03,
         color: colors[i % colors.length],
         alpha: Math.random() * 0.55 + 0.25,
-        kind: (mode === 'gold_butterflies' && i % 6 === 0) ? 'butterfly' : mode
+        kind: (mode.includes('butterflies') && i % 5 === 0) ? 'butterfly' : mode
       });
     }
 
@@ -608,11 +611,75 @@
     showToast('အကြောင်းပြန်ပေးသည့်အတွက် ကျေးဇူးအထူးတင်ရှိပါသည် 💐');
   };
 
+  // ---------- Rotating photo gallery ----------
+  function initPhotoCarousel(imgs) {
+    const grid = document.querySelector('.gallery-grid');
+    if (!grid || imgs.length < 2) {
+      imgs.forEach((im, idx) => im.addEventListener('click', () => window.openLightbox(idx)));
+      return;
+    }
+    const photos = Array.from(imgs);
+    grid.classList.add('photo-carousel');
+    const controls = document.createElement('div');
+    controls.className = 'photo-carousel-controls';
+    controls.innerHTML = '<button type="button" data-dir="-1" aria-label="ရှေ့ပုံ">‹</button><span aria-live="polite"></span><button type="button" data-dir="1" aria-label="နောက်ပုံ">›</button><button type="button" class="photo-motion" aria-label="ပုံလည်ခြင်း ရပ်ရန်">❚❚</button>';
+    grid.insertAdjacentElement('afterend', controls);
+    let current = 0, timer = null, paused = false;
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show() {
+      photos.forEach((img, index) => {
+        let d = (index - current + photos.length) % photos.length;
+        if (d > photos.length / 2) d -= photos.length;
+        img.dataset.slot = String(d);
+        img.style.transform = 'translateX(-50%) translateX(' + (d * 57) + '%) scale(' + (d === 0 ? 1 : .86) + ') rotateY(' + (d < 0 ? 22 : d > 0 ? -22 : 0) + 'deg)';
+        img.style.zIndex = String(10 - Math.abs(d));
+        img.style.opacity = Math.abs(d) > 2 ? '0' : (d === 0 ? '1' : '.74');
+        img.style.pointerEvents = Math.abs(d) > 1 ? 'none' : 'auto';
+        img.setAttribute('aria-hidden', Math.abs(d) > 1 ? 'true' : 'false');
+        img.tabIndex = Math.abs(d) > 1 ? -1 : 0;
+      });
+      controls.querySelector('span').textContent = (current + 1) + ' / ' + photos.length;
+    }
+    function step(dir) { current = (current + dir + photos.length) % photos.length; show(); }
+    function stop() { if (timer) clearInterval(timer); timer = null; }
+    function start() { stop(); if (!reduced && !paused) timer = setInterval(() => step(1), 4500); }
+    photos.forEach((img, idx) => {
+      img.setAttribute('role', 'button');
+      const activate = () => {
+        if (idx === current) window.openLightbox(idx);
+        else { current = idx; show(); start(); }
+      };
+      img.addEventListener('click', activate);
+      img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); } });
+    });
+    controls.addEventListener('click', e => {
+      const btn = e.target.closest('button'); if (!btn) return;
+      if (btn.dataset.dir) { step(Number(btn.dataset.dir)); start(); }
+      else { paused = !paused; btn.textContent = paused ? '▶' : '❚❚'; btn.setAttribute('aria-label',paused ? 'ပုံလည်ခြင်း ဖွင့်ရန်' : 'ပုံလည်ခြင်း ရပ်ရန်'); start(); }
+    });
+    grid.addEventListener('mouseenter', stop);
+    grid.addEventListener('mouseleave', start);
+    grid.addEventListener('focusin', stop);
+    grid.addEventListener('focusout', start);
+    let touchX = null, touchY = null;
+    grid.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; touchY = e.touches[0].clientY; stop(); }, {passive:true});
+    grid.addEventListener('touchend', e => {
+      if (touchX !== null && e.changedTouches.length) {
+        const dx = e.changedTouches[0].clientX - touchX;
+        const dy = e.changedTouches[0].clientY - touchY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+      }
+      touchX = null; touchY = null; start();
+    }, {passive:true});
+    if (reduced) { paused = true; controls.querySelector('.photo-motion').hidden = true; }
+    show(); start();
+  }
+
   // ---------- Boot ----------
   document.addEventListener('DOMContentLoaded', () => {
     const imgs = document.querySelectorAll('.gallery-grid img');
     galleryUrls = Array.from(imgs).map(im => ({ src: im.getAttribute('src'), alt: im.getAttribute('alt') || '' }));
-    imgs.forEach((im, idx) => im.addEventListener('click', () => window.openLightbox(idx)));
+    initPhotoCarousel(imgs);
 
     const btnMusic = document.getElementById('btnMusic');
     if (btnMusic) btnMusic.addEventListener('click', toggleMusic);

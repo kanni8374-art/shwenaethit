@@ -69,6 +69,11 @@ body[data-design="wedding-09"] .month-days .selected { background:#cfdaea; color
 body[data-design="wedding-10"] .month-days .selected { background:#e9ca80; color:#4b0b16; }
 body[data-design="wedding-09"] :is(.corner-orn,.svg-divider,.section-vine,.leaf-emblem) { filter:grayscale(1) brightness(1.25); }
 body[data-design="wedding-10"] :is(.corner-orn,.svg-divider,.section-vine,.leaf-emblem) { filter:sepia(.35) saturate(1.4); }
+body[data-design="wedding-09"] .royal-leaf {
+  border-color:#aebfd8;
+  box-shadow:0 18px 40px -12px #0008,inset 0 0 0 5px #08142c,inset 0 0 0 6px #879ab8;
+}
+body[data-design="wedding-09"] .leaf-picture img { outline-color:#aebfd8; }
 body[data-design="wedding-09"] .hero-media-frame,
 body[data-design="wedding-10"] .hero-media-frame {
   aspect-ratio:16 / 9;

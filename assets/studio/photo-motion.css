@@ -1,0 +1,24 @@
+#particleCanvas { position:fixed; inset:0; z-index:1100; pointer-events:none; }
+.gallery-grid.photo-carousel {
+  display:block; position:relative; width:100%;
+  height:clamp(230px, 78vw, 350px); overflow:hidden; perspective:900px; margin:18px auto 8px;
+}
+.gallery-grid.photo-carousel img,
+.gallery-grid.photo-carousel img.span-2 {
+  display:block; position:absolute; top:3%; left:50%; width:52%; height:94%;
+  object-fit:cover; border:2px solid var(--accent,#d6b76c); border-radius:14px;
+  box-shadow:0 10px 24px #0007; cursor:pointer;
+  transition:transform .8s ease,opacity .8s ease;
+}
+.photo-carousel-controls { display:flex; align-items:center; justify-content:center; gap:12px; margin:12px auto; color:var(--ink); }
+.photo-carousel-controls button {
+  min-width:40px; min-height:40px; border-radius:50%; border:1px solid var(--accent,#d0aa60);
+  background:var(--card-bg,#42202a); color:var(--ink,#fff); cursor:pointer; font:20px/1 sans-serif;
+}
+.photo-carousel-controls button:focus-visible { outline:3px solid var(--accent,#d0aa60); outline-offset:3px; }
+.photo-carousel-controls span { font:13px/1.5 sans-serif; min-width:46px; }
+.photo-carousel-controls .photo-motion { font-size:13px; }
+@media (prefers-reduced-motion:reduce) {
+  #particleCanvas { display:none; }
+  .gallery-grid.photo-carousel img { transition:none; }
+}
