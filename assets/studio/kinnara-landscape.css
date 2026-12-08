@@ -1,0 +1,90 @@
+.kinnara-cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--cover-paper);
+}
+.kinnara-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.kinnara-cover figcaption {
+  position: absolute;
+  left: 13%;
+  top: 31%;
+  width: 49%;
+  height: 45%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff4da;
+  font-family: "Noto Serif Myanmar","Myanmar Text",serif;
+  text-shadow: 0 2px 7px #09000bdd;
+  line-height: 1.65;
+}
+body[data-design="wedding-09"] .kinnara-cover figcaption { color:#eef4ff; }
+.kinnara-cover .cover-label { font-size: clamp(10px,1.55vw,18px); }
+.kinnara-cover .cover-names { display:grid; font-size:clamp(13px,2.5vw,28px); font-weight:700; line-height:1.55; }
+.kinnara-cover .cover-and { font-size:.68em; font-weight:400; }
+.kinnara-cover .cover-rule { width:38%; height:1px; background:currentColor; opacity:.8; margin:.5em auto; }
+.kinnara-cover .cover-date { font-size:clamp(9px,1.3vw,15px); line-height:1.5; }
+body[data-design="wedding-09"] {
+  --page-bg:#060d20; --shell-bg:#08142c; --inner-bg:#0b1933;
+  --ink:#edf3fd; --ink-muted:#c8d3e4; --heading:#e7edf7; --accent:#c6d2e5;
+  --accent-ink:#0b1830; --cover-paper:#08142c; --cover-type:#eef4ff;
+  --frame-border:2px solid #aebfd8; --frame-inner-border:1px solid #8b9bb4;
+  --card-bg:#102440; --card-border:1px solid #879ab8; --soft-tint:#20334d;
+  --border-soft:#6e839f; --cd-bg:#102440; --input-bg:#182c49;
+  --btn-bg:linear-gradient(135deg,#adbdd4,#eef4fd); --pill-bg:#182c49;
+}
+body[data-design="wedding-10"] {
+  --page-bg:#28050b; --shell-bg:#420914; --inner-bg:#4c0b16;
+  --ink:#fff3da; --ink-muted:#ead4af; --heading:#f9e1a3; --accent:#e2bd68;
+  --accent-ink:#401019; --cover-paper:#4b0b16; --cover-type:#fff3da;
+  --frame-border:2px solid #d6ae5c; --frame-inner-border:1px solid #b99045;
+  --card-bg:#641524; --card-border:1px solid #bd974e; --soft-tint:#70232e;
+  --border-soft:#a98142; --cd-bg:#641524; --input-bg:#711d2a;
+  --btn-bg:linear-gradient(135deg,#cda75a,#f6df9f); --pill-bg:#641524;
+}
+body[data-design^="wedding-0"] .letter-paper,
+body[data-design="wedding-10"] .letter-paper {
+  color:var(--ink); background:var(--card-bg); border-color:var(--accent);
+  box-shadow:inset 0 0 0 5px var(--card-bg),inset 0 0 0 6px var(--border-soft);
+}
+body[data-design="wedding-09"] .letter-paper .mm-heading,
+body[data-design="wedding-10"] .letter-paper .mm-heading,
+body[data-design="wedding-09"] .letter-paper .signature,
+body[data-design="wedding-10"] .letter-paper .signature,
+body[data-design="wedding-09"] .print-details dt,
+body[data-design="wedding-10"] .print-details dt { color:var(--heading); }
+body[data-design="wedding-09"] .new-calendar,
+body[data-design="wedding-10"] .new-calendar {
+  color:var(--ink); background:var(--card-bg); border-color:var(--accent);
+}
+body[data-design="wedding-09"] .month-days .selected { background:#cfdaea; color:#10203c; }
+body[data-design="wedding-10"] .month-days .selected { background:#e9ca80; color:#4b0b16; }
+body[data-design="wedding-09"] :is(.corner-orn,.svg-divider,.section-vine,.leaf-emblem) { filter:grayscale(1) brightness(1.25); }
+body[data-design="wedding-10"] :is(.corner-orn,.svg-divider,.section-vine,.leaf-emblem) { filter:sepia(.35) saturate(1.4); }
+body[data-design="wedding-09"] .hero-media-frame,
+body[data-design="wedding-10"] .hero-media-frame {
+  aspect-ratio:16 / 9;
+  height:auto;
+  min-height:0;
+  overflow:hidden;
+}
+body[data-design="wedding-09"] .hero-media-frame > div,
+body[data-design="wedding-10"] .hero-media-frame > div { width:100%; height:100%; }
+body[data-design="wedding-09"] .hero-media-frame :is(video,img),
+body[data-design="wedding-10"] .hero-media-frame :is(video,img) {
+  width:100%; height:100%; max-height:none; object-fit:cover;
+}
+@media (max-width:670px) {
+  .kinnara-cover .cover-label { font-size:clamp(8px,2.5vw,13px); }
+  .kinnara-cover .cover-names { font-size:clamp(10px,3.5vw,20px); }
+  .kinnara-cover .cover-date { font-size:clamp(7px,2.1vw,11px); }
+  .kinnara-cover .cover-rule { margin:.2em auto; }
+}
