@@ -224,7 +224,7 @@
     startMusic();
     // Play hero video gently
     const vid = document.getElementById('heroVideo');
-    if (vid) vid.play().catch(() => {});
+    if (vid && document.getElementById('heroVideoWrap')?.style.display !== 'none') vid.play().catch(() => {});
     // Start gentle auto-scroll after 2.4s so guest enjoys hero first
     setTimeout(() => {
       if (window.scrollY < 40) startAutoScroll();

@@ -6,6 +6,9 @@
     !el.closest('button,a,nav,.float-controls,.text-editor-dock,.modal-overlay') &&
     !el.matches('script,style') && el.childElementCount === 0 && el.textContent.trim().length
   );
+  // Add the text on the Kinnara covers after existing fields to preserve saved IDs.
+  document.querySelectorAll('.kinnara-cover .cover-label, .kinnara-cover .cover-names span, .kinnara-cover .cover-date')
+    .forEach(el => targets.push(el));
   targets.forEach((el, i) => { el.dataset.editTextId = String(i); });
   const restore = () => {
     try {
