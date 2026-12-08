@@ -1,7 +1,7 @@
 @charset "UTF-8";
 :root{--ink:#29231f;--muted:#796f65;--paper:#f7f2e9;--paper-deep:#eee4d5;--gold:#aa8344;--gold-light:#e4c77d;--wine:#64131d;--wine-deep:#310811;--serif:Georgia,"Noto Serif Myanmar","Times New Roman",serif;--sans:"Noto Sans Myanmar","Myanmar Text",system-ui,sans-serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;overflow-x:clip}
 body{margin:0;color:var(--ink);background:var(--paper);font-family:var(--sans);font-size:15px;line-height:1.8}
 a{color:inherit;text-decoration:none}
 button,input,textarea{font:inherit}
