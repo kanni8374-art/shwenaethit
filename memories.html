@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>ပွဲနေ့ အမှတ်တရ ဓာတ်ပုံနံရံ · Live Wedding Photo Wall &amp; Keepsake Video</title>
+  <meta name="description" content="မင်္ဂလာဧည့်ခံပွဲ အမှတ်တရဓာတ်ပုံများ တိုက်ရိုက်တင်ရန်၊ ညချင်း Slideshow ပြန်ကြည့်ရန် နှင့် ၇ ရက်အကြာ Keepsake Video အဖြစ် သိမ်းဆည်းရန်">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shwenaethit.github.io/memories.html">
+  <meta property="og:title" content="မင်္ဂလာပွဲ Live Memory Wall · အမှတ်တရဓာတ်ပုံများ မျှဝေရန်">
+  <meta property="og:description" content="မင်္ဂလာမောင်နှံနှင့် ရိုက်ထားသော အမှတ်တရဓာတ်ပုံနှင့် ဆုမွန်ကောင်းများကို ချက်ချင်းတင်ပေးနိုင်ပါပြီ။">
+  <meta property="og:image" content="https://shwenaethit.github.io/assets/og/og-theme-01.jpg">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap');
+
+    :root {
+      --paper: #FAF6EE;
+      --paper-2: #F3EBDC;
+      --burgundy: #6A1422;
+      --burgundy-dark: #420912;
+      --gold: #B68B2D;
+      --gold-light: #DFC07C;
+      --ink: #2B1D16;
+      --muted: #6E5B4E;
+      --line: #E3D6C0;
+      --card: #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Padauk', sans-serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+    .mm-serif { font-family: 'Noto Serif Myanmar', serif; }
+    .en-serif { font-family: 'Cormorant Garamond', Georgia, serif; letter-spacing: 0.14em; text-transform: uppercase; }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 80;
+      background: rgba(250,246,238,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1080px; margin: 0 auto; padding: 11px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .back-link {
+      text-decoration: none; color: var(--burgundy); font-weight: 700; font-size: 13.5px;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .mode-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+      background: #F4E9D4; color: var(--burgundy); border: 1px solid #DEC698;
+      cursor: pointer;
+    }
+    .mode-dot { width: 8px; height: 8px; border-radius: 50%; background: #2A9D5C; }
+    .mode-badge.demo .mode-dot { background: #D9822B; }
+
+    /* Hero Banner */
+    .hero {
+      background: radial-gradient(circle at top, #5B0F1C 0%, #2D050B 100%);
+      color: #FFF8EB; text-align: center;
+      padding: 36px 18px 34px;
+      border-bottom: 3px solid var(--gold-light);
+      position: relative; overflow: hidden;
+    }
+    .hero-inner { max-width: 780px; margin: 0 auto; position: relative; z-index: 2; }
+    .hero-kicker { font-size: 12px; color: var(--gold-light); font-weight: 700; margin-bottom: 8px; }
+    .hero h1 {
+      font-family: 'Noto Serif Myanmar', serif;
+      font-size: clamp(22px, 4.4vw, 34px); line-height: 1.45; margin-bottom: 8px;
+    }
+    .hero p { color: #E8D5B7; font-size: 14.5px; max-width: 580px; margin: 0 auto 20px; }
+
+    .action-bar {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 20px;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, #D4AA3B, #F3D98B);
+      color: #2A060C; border: none; border-radius: 999px;
+      padding: 12px 24px; font-family: inherit; font-size: 14.5px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3); transition: transform 0.2s;
+    }
+    .btn-gold:hover { transform: translateY(-2px); }
+    .btn-glass {
+      background: rgba(255,255,255,0.12); color: #FFF8EB;
+      border: 1.5px solid rgba(223,192,124,0.65); border-radius: 999px;
+      padding: 11px 20px; font-family: inherit; font-size: 14px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+      backdrop-filter: blur(6px); transition: background 0.2s;
+      text-decoration: none;
+    }
+    .btn-glass:hover { background: rgba(255,255,255,0.2); }
+
+    /* 7-Day Keepsake Status Bar */
+    .keepsake-strip {
+      max-width: 720px; margin: 0 auto;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(223,192,124,0.42);
+      border-radius: 14px; padding: 12px 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      text-align: left;
+    }
+    .keepsake-strip strong { color: #F5DC8E; font-size: 13.5px; display: block; }
+    .keepsake-strip small { color: #DECBB0; font-size: 12.5px; }
+    .ks-pill {
+      background: rgba(212,175,55,0.22); border: 1px solid var(--gold-light);
+      color: #FFF4D2; font-size: 12px; font-weight: 700;
+      padding: 5px 12px; border-radius: 999px; white-space: nowrap;
+    }
+
+    /* Main Container */
+    .main-wrap { max-width: 1080px; margin: 0 auto; padding: 26px 16px 64px; }
+
+    /* Test Banner */
+    .test-banner {
+      background: #FFFDF8; border: 1.5px dashed #CFA859; border-radius: 16px;
+      padding: 14px 18px; margin-bottom: 22px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .test-banner p { font-size: 13.5px; color: var(--muted); flex: 1; min-width: 240px; }
+    .test-banner strong { color: var(--burgundy); }
+    .btn-sm-outline {
+      background: #FFF; border: 1.5px solid var(--burgundy); color: var(--burgundy);
+      padding: 7px 14px; border-radius: 999px; font-family: inherit;
+      font-size: 12.5px; font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    .btn-sm-outline:hover { background: var(--burgundy); color: #FFF8EB; }
+
+    /* Stats Bar */
+    .wall-header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 18px;
+    }
+    .wall-header h2 {
+      font-family: 'Noto Serif Myanmar', serif; font-size: 20px; color: var(--burgundy);
+    }
+    .wall-stats { font-size: 13.5px; color: var(--muted); font-weight: 700; }
+
+    /* Masonry / Responsive Photo Wall Grid */
+    .photo-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .mem-card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      overflow: hidden; box-shadow: 0 8px 22px rgba(43,29,22,0.06);
+      display: flex; flex-direction: column; position: relative;
+      transition: transform 0.22s ease;
+    }
+    .mem-card:hover { transform: translateY(-3px); border-color: var(--gold); }
+    .mem-img-wrap {
+      position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: #1E1310; cursor: pointer;
+    }
+    .mem-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mem-del {
+      position: absolute; top: 8px; right: 8px;
+      background: rgba(20,10,12,0.78); color: #FFD8D8; border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 999px; padding: 3px 9px; font-size: 11px; font-family: inherit;
+      cursor: pointer; display: none;
+    }
+    body.host-mode .mem-del { display: inline-block; }
+    .mem-body { padding: 14px 15px; display: flex; flex-direction: column; flex: 1; }
+    .mem-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 5px; }
+    .mem-guest { font-family: 'Noto Serif Myanmar', serif; font-size: 15px; font-weight: 700; color: var(--burgundy); }
+    .mem-time { font-size: 11.5px; color: #9A8575; white-space: nowrap; }
+    .mem-cap { font-size: 13.5px; color: var(--ink); line-height: 1.65; }
+
+    /* Modals */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(16,8,10,0.82); backdrop-filter: blur(4px);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-bg.show { display: flex; }
+    .modal-card {
+      width: min(490px, 95vw); max-height: 92vh; overflow-y: auto;
+      background: #FFFDF8; border: 2px solid var(--gold); border-radius: 20px;
+      padding: 24px 20px; position: relative; box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+    }
+    .modal-close {
+      position: absolute; top: 10px; right: 14px; background: none; border: none;
+      font-size: 28px; color: var(--muted); cursor: pointer;
+    }
+    .modal-card h3 { font-family: 'Noto Serif Myanmar', serif; font-size: 19px; color: var(--burgundy); margin-bottom: 6px; }
+    .field-lbl { display: block; font-size: 13px; font-weight: 700; color: var(--burgundy); margin: 12px 0 5px; }
+    .modal-card input, .modal-card textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid #D9C6A8; background: #FCF9F3; font-family: inherit; font-size: 14px;
+    }
+    .modal-card textarea { min-height: 70px; resize: vertical; }
+    .drop-zone {
+      margin-top: 8px; border: 2px dashed #CFA859; border-radius: 14px;
+      background: #FAF3E5; padding: 20px 14px; text-align: center; cursor: pointer;
+    }
+    .drop-zone strong { display: block; color: var(--burgundy); font-size: 14.5px; }
+    .drop-zone small { color: var(--muted); font-size: 12.5px; }
+    .preview-strip {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;
+    }
+    .prev-chip {
+      width: 82px; position: relative; text-align: center;
+    }
+    .prev-chip img {
+      width: 82px; height: 64px; object-fit: cover; border-radius: 8px; border: 1.5px solid var(--gold);
+    }
+    .prev-chip span {
+      display: block; font-size: 10px; color: #2A7D4F; font-weight: 700; margin-top: 2px;
+    }
+    .btn-submit {
+      margin-top: 16px; width: 100%; background: linear-gradient(135deg, #6A1422, #9B2134);
+      color: #FFF8EB; border: none; border-radius: 12px; padding: 12px;
+      font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .btn-submit:disabled { opacity: 0.6; cursor: wait; }
+
+    /* Fullscreen Night-Of Cinematic Slideshow Player */
+    .cinema-overlay {
+      position: fixed; inset: 0; z-index: 1500;
+      background: #0D0608; color: #FFF8EB;
+      display: none; flex-direction: column;
+    }
+    .cinema-overlay.show { display: flex; }
+    .cinema-top {
+      padding: 12px 18px; display: flex; align-items: center; justify-content: space-between;
+      background: linear-gradient(180deg, rgba(0,0,0,0.8), transparent);
+      position: absolute; top: 0; left: 0; right: 0; z-index: 10;
+    }
+    .cinema-stage {
+      flex: 1; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cinema-img {
+      max-width: 100%; max-height: 100%; width: 100%; height: 100%;
+      object-fit: contain;
+      animation: kenBurns 6.5s ease-in-out forwards;
+    }
+    @keyframes kenBurns {
+      0% { transform: scale(1.0); opacity: 0.25; }
+      12% { opacity: 1; }
+      88% { opacity: 1; }
+      100% { transform: scale(1.07); opacity: 0.92; }
+    }
+    .cinema-caption-bar {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 10;
+      padding: 46px 20px 24px; text-align: center;
+      background: linear-gradient(0deg, rgba(14,5,8,0.95) 0%, rgba(14,5,8,0.68) 60%, transparent 100%);
+    }
+    .cinema-guest {
+      font-family: 'Noto Serif Myanmar', serif; font-size: 19px; color: #F5DC8E; margin-bottom: 4px;
+    }
+    .cinema-text {
+      font-size: 15px; color: #FFF8EB; max-width: 680px; margin: 0 auto 14px;
+    }
+    .cinema-controls {
+      display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;
+    }
+    .c-ctrl {
+      background: rgba(255,255,255,0.14); color: #FFF8EB; border: 1px solid rgba(223,192,124,0.6);
+      border-radius: 999px; padding: 7px 16px; font-family: inherit; font-size: 13px;
+      font-weight: 700; cursor: pointer;
+    }
+    .c-ctrl:hover { background: rgba(223,192,124,0.28); }
+
+    /* Video Export Progress */
+    .export-progress-wrap {
+      margin-top: 14px; background: #EFE6D5; border-radius: 999px; height: 12px; overflow: hidden;
+    }
+    .export-progress-bar {
+      height: 100%; width: 0%; background: linear-gradient(90deg, #6A1422, #D4AA3B);
+      transition: width 0.25s ease;
+    }
+    .export-canvas-preview {
+      width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; border: 2px solid var(--gold);
+      background: #1C050A; margin-top: 12px; display: block;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: #1B1214; color: #FFF8EB; border: 1px solid var(--gold-light);
+      padding: 10px 20px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+      z-index: 2000; opacity: 0; pointer-events: none; transition: all 0.28s;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="back-link">← ဖိတ်စာစတူဒီယို သို့</a>
+      <button type="button" class="mode-badge demo" id="modeBadge" onclick="openSettingsModal()">
+        <span class="mode-dot"></span>
+        <span id="modeLabel">စမ်းသပ်မုဒ် (Local Demo)</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO BANNER -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-kicker en-serif">LIVE WEDDING MEMORY WALL · 7-DAY KEEPSAKE FILM</div>
+      <h1>မောင်အေးချမ်းမင်း &amp; မအိသန္တာကို<br>ပွဲနေ့ အမှတ်တရ ဓာတ်ပုံနံရံ</h1>
+      <p>မင်္ဂလာဧည့်ခံပွဲတွင် ရိုက်ကူးထားသော အမှတ်တရဓာတ်ပုံများနှင့် ဆုမွန်ကောင်းများကို ချက်ချင်းတင်ပေးခဲ့ပါ။ ပွဲနေ့ညချင်း မင်္ဂလာမောင်နှံမှ ပြန်လည်ကြည့်ရှုခံစားနိုင်ပြီး ၇ ရက်အကြာတွင် အမှတ်တရ ဗီဒီယိုအဖြစ် သိမ်းဆည်းပေးမည်ဖြစ်ပါသည်။</p>
+
+      <div class="action-bar">
+        <button type="button" class="btn-gold" onclick="openUploadModal()">📸 အမှတ်တရပုံ တင်မယ်</button>
+        <button type="button" class="btn-glass" onclick="openCinemaSlideshow(0)">🎬 ညချင်း Slideshow ကြည့်မယ်</button>
+        <button type="button" class="btn-glass" onclick="openVideoExportModal()">🎞️ အစမ်း Keepsake Video ထုတ်မယ်</button>
+        <a href="table-qr-card.html" class="btn-glass">🖨️ ခန်းမ QR ကတ်ကြည့်ရန်</a>
+      </div>
+
+      <div class="keepsake-strip">
+        <div>
+          <strong>✦ ပွဲပြီး ၇ ရက်အကြာ Keepsake Video စုစည်းမှု</strong>
+          <small>ဓာတ်ပုံများအားလုံးကို ၇ ရက်အတွင်း စုစည်းပြီး ဖိတ်စာ + ဓာတ်ပုံ + ဆုတောင်းစာများပေါင်း၍ Video အဖြစ် သိမ်းဆည်းပေးပါသည်။</small>
+        </div>
+        <span class="ks-pill" id="sevenDayBadge">စုစည်းချိန် ၇ ရက် ကျန်ရှိ</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN WALL -->
+  <main class="main-wrap">
+    <div class="test-banner">
+      <p>
+        <strong>★ ကြိုတင်စမ်းသပ်ရန် လမ်းညွှန်:</strong> ယခု <strong>စမ်းသပ်မုဒ်</strong> တွင် Server မချိတ်ရသေးဘဲ ဖုန်း/ကွန်ပျူတာထဲမှ ပုံအစစ်များကို <strong>PIN: 1205</strong> ဖြင့် တိုက်ရိုက်တင်စမ်းခြင်း၊ ညချင်း Slideshow ကြည့်ခြင်း နှင့် Keepsake Video ဖိုင်ထုတ်စမ်းခြင်းများ ပြုလုပ်နိုင်ပါသည်။ တကယ့်ပွဲအတွက် Google Drive ချိတ်လိုပါက ညာဘက်ခလုတ်မှတစ်ဆင့် Apps Script URL ထည့်ရုံပါပဲ။
+      </p>
+      <button type="button" class="btn-sm-outline" onclick="openSettingsModal()">⚙ Host / Google Drive ချိတ်ရန်</button>
+    </div>
+
+    <div class="wall-header">
+      <h2>ဧည့်သည်တော်များ မျှဝေထားသော အမှတ်တရများ</h2>
+      <div class="wall-stats" id="wallStats">စုစုပေါင်း ၀ ပုံ</div>
+    </div>
+
+    <div class="photo-grid" id="photoGrid"></div>
+  </main>
+
+  <!-- MODAL 1: GUEST PHOTO UPLOAD (AUTO-COMPRESSES IMAGES!) -->
+  <div class="modal-bg" id="uploadModal" onclick="if(event.target===this) closeUploadModal()">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeUploadModal()">&times;</button>
+      <div class="en-serif" style="font-size:11.5px; color:var(--gold); font-weight:700;">UPLOAD WEDDING MEMORIES</div>
+      <h3>မင်္ဂလာအမှတ်တရ ဓာတ်ပုံတင်ရန်</h3>
+      <p style="font-size:13px; color:var(--muted);">ဓာတ်ပုံများကို Data မကုန်အောင် အလိုအလျောက် ချုံ့ပြီး မြန်မြန်ဆန်ဆန် တင်ပေးပါမည်။</p>
+
+      <form id="uploadForm" onsubmit="handleUploadSubmit(event)">
+        <label class="field-lbl" for="upName">ဧည့်သည်တော် အမည် *</label>
+        <input type="text" id="upName" placeholder="ဥပမာ - ကိုဇော် နှင့် မိသားစု" required>
+
+        <label class="field-lbl" for="upCaption">မင်္ဂလာမောင်နှံအတွက် ဆုမွန်ကောင်း / မှတ်ချက်</label>
+        <textarea id="upCaption" placeholder="ရွှေလက်တွဲခိုင်မြဲ၍ သက်ဆုံးတိုင် ပျော်ရွှင်ကြပါစေ..."></textarea>
+
+        <label class="field-lbl" for="upPin">ပွဲနေ့ PIN နံပါတ် * <span style="font-weight:400; color:var(--muted);">(နမူနာ PIN: 1205)</span></label>
+        <input type="text" id="upPin" value="1205" inputmode="numeric" maxlength="8" required>
+
+        <label class="field-lbl">ဓာတ်ပုံရွေးချယ်ရန် (တစ်ခါတည်း ၁ မှ ၅ ပုံအထိ) *</label>
+        <div class="drop-zone" onclick="document.getElementById('upFiles').click()">
+          <strong>📸 ဖုန်း Gallery / Camera မှ ပုံရွေးရန် နှိပ်ပါ</strong>
+          <small>JPG / PNG / HEIC ပုံများကို 1600px (~350 KB) သို့ အလိုအလျောက် ချုံ့ပေးပါမည်</small>
+          <input type="file" id="upFiles" accept="image/*" multiple style="display:none" onchange="handleFilesSelected(this.files)">
+        </div>
+        <div class="preview-strip" id="previewStrip"></div>
+
+        <button type="submit" class="btn-submit" id="btnUploadSubmit">✦ ဓာတ်ပုံနံရံပေါ် တင်မယ်</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL 2: INSTANT BROWSER KEEPSAKE VIDEO EXPORTER (7-DAY DEMO) -->
+  <div class="modal-bg" id="videoModal" onclick="if(event.target===this && !isRenderingVideo) closeVideoModal()">
+    <div class="modal-card" style="width:min(560px, 95vw);">
+      <button class="modal-close" onclick="if(!isRenderingVideo) closeVideoModal()">&times;</button>
+      <div class="en-serif" style="font-size:11.5px; color:var(--gold); font-weight:700;">7-DAY KEEPSAKE VIDEO PREVIEW</div>
+      <h3>ဖိတ်စာ + ပွဲနေ့ပုံများ Video အဖြစ် ထုတ်စမ်းရန်</h3>
+      <p style="font-size:13px; color:var(--muted);">
+        ဖိတ်စာအဖွင့်ကတ် + ယခုနံရံပေါ်ရှိ ဧည့်သည်ဓာတ်ပုံများနှင့် ဆုမွန်ကောင်းစာများအားလုံးကို ပေါင်းစည်း၍ <strong>Playable Video ဖိုင် (.webm)</strong> အဖြစ် Browser ထဲတွင် တိုက်ရိုက်ထုတ်ပေးပြီး Download ဆွဲစမ်းကြည့်နိုင်ပါသည်။
+      </p>
+
+      <canvas id="exportCanvas" width="1280" height="720" class="export-canvas-preview"></canvas>
+
+      <div class="export-progress-wrap">
+        <div class="export-progress-bar" id="exportProgressBar"></div>
+      </div>
+      <div id="exportStatus" style="font-size:13px; color:var(--burgundy); font-weight:700; margin-top:8px; text-align:center;">
+        အဆင်သင့်ဖြစ်ပါပြီ — အောက်ပါခလုတ်ကို နှိပ်၍ Video စတင်ထုတ်နိုင်ပါသည်
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;">
+        <button type="button" class="btn-submit" id="btnStartRender" style="margin-top:0; flex:1;" onclick="renderKeepsakeVideo()">
+          🎞️ အမှတ်တရ Video စတင်ထုတ်မယ်
+        </button>
+        <a id="btnDownloadVideo" download="wedding-keepsake-memories.webm" style="display:none; flex:1; text-align:center; text-decoration:none; background:#1F7A4C; color:#fff; padding:12px; border-radius:12px; font-weight:700;">
+          ⬇ Video ဖိုင် Download ဆွဲရန်
+        </a>
+      </div>
+      <p style="font-size:12px; color:var(--muted); margin-top:10px;">
+        * VIP Package အတွက် ပွဲပြီး ၇ ရက်မြောက်နေ့တွင် Google Drive ထဲမှ ပုံအားလုံးကို CapCut Pro ဖြင့် Full HD/4K MP4 ရုပ်ရှင်တိုအဖြစ်လည်း ထပ်မံတည်းဖြတ်ပေးအပ်နိုင်ပါသည်။
+      </p>
+    </div>
+  </div>
+
+  <!-- MODAL 3: HOST SETTINGS & GOOGLE APPS SCRIPT CONNECTOR -->
+  <div class="modal-bg" id="settingsModal" onclick="if(event.target===this) closeSettingsModal()">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeSettingsModal()">&times;</button>
+      <div class="en-serif" style="font-size:11.5px; color:var(--gold); font-weight:700;">HOST &amp; CLOUD SETUP</div>
+      <h3>Host ထိန်းချုပ်မှု &amp; Google Drive ချိတ်ဆက်ရန်</h3>
+      <p style="font-size:13px; color:var(--muted);">
+        <code>google-apps-script/Code.gs</code> ကို Google Sheet မှာ Deploy လုပ်ပြီးရလာတဲ့ Web App URL ကို အောက်မှာထည့်လိုက်ရင် <strong>Google Drive Live Mode</strong> သို့ ချက်ချင်းပြောင်းသွားပါမည်။ ဗလာထားပါက Local စမ်းသပ်မုဒ်ဖြင့် အလုပ်လုပ်ပါမည်။
+      </p>
+
+      <label class="field-lbl" for="cfgScriptUrl">Google Apps Script Web App URL (Optional)</label>
+      <input type="url" id="cfgScriptUrl" placeholder="https://script.google.com/macros/s/.../exec">
+
+      <label class="field-lbl" for="cfgPin">Event PIN နံပါတ်</label>
+      <input type="text" id="cfgPin" value="1205">
+
+      <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap;">
+        <button type="button" class="btn-submit" style="margin-top:0; flex:1;" onclick="saveHostSettings()">သိမ်းဆည်းမယ်</button>
+        <button type="button" class="btn-sm-outline" style="padding:10px 14px;" onclick="toggleHostModeration()">ပုံဖျက်မုဒ် ဖွင့်/ပိတ်</button>
+      </div>
+      <div style="margin-top:12px; text-align:center;">
+        <button type="button" style="background:none; border:none; color:#9C2C2C; font-family:inherit; font-size:12.5px; text-decoration:underline; cursor:pointer;" onclick="resetDemoMemories()">
+          စမ်းသပ်တင်ထားသော ပုံများ ပြန်ရှင်းလင်းရန် (Reset Demo)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN NIGHT-OF CINEMATIC SLIDESHOW PLAYER -->
+  <div class="cinema-overlay" id="cinemaOverlay">
+    <div class="cinema-top">
+      <div style="font-size:13px; color:#F5DC8E; font-weight:700;" id="cinemaCounter">၁ / ၄</div>
+      <button type="button" class="c-ctrl" onclick="closeCinemaSlideshow()">✕ ပိတ်ရန်</button>
+    </div>
+    <div class="cinema-stage">
+      <img id="cinemaImg" class="cinema-img" src="" alt="">
+    </div>
+    <div class="cinema-caption-bar">
+      <div class="cinema-guest" id="cinemaGuest"></div>
+      <div class="cinema-text" id="cinemaText"></div>
+      <div class="cinema-controls">
+        <button type="button" class="c-ctrl" onclick="stepCinema(-1)">◀ အရင်ပုံ</button>
+        <button type="button" class="c-ctrl" id="btnCinemaPlay" onclick="toggleCinemaAuto()">❚❚ ခဏရပ်</button>
+        <button type="button" class="c-ctrl" id="btnCinemaMusic" onclick="toggleCinemaMusic()">♪ တေးဂီတ ဖွင့်</button>
+        <button type="button" class="c-ctrl" onclick="stepCinema(1)">နောက်ပုံ ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastEl"></div>
+
+  <script>
+    /* =====================================================================
+       ★ Production မှာ Google Apps Script URL ကို ဒီမှာ တိုက်ရိုက်ထည့်ထားနိုင်ပါတယ် ★
+       ===================================================================== */
+    const MEMORY_CONFIG = {
+      coupleTitle: "မောင်အေးချမ်းမင်း နှင့် မအိသန္တာကို",
+      weddingDateText: "၂၀၂၆ ခုနှစ်၊ ဒီဇင်ဘာလ ၅ ရက် (စနေနေ့)",
+      defaultPin: "1205",
+      appsScriptUrl: "" /* ဥပမာ: "https://script.google.com/macros/s/XXXX/exec" */
+    };
+
+    const SAMPLE_MEMORIES = [
+      {
+        id: "sample_1",
+        guestName: "ဦးမင်းသူ နှင့် ဒေါ်သီတာ",
+        caption: "မောင်အေးချမ်းမင်း နှင့် မအိသန္တာကိုတို့ သက်ဆုံးတိုင် ချစ်ခင်ကြင်နာစွာဖြင့် ရွှေလက်တွဲခိုင်မြဲကြပါစေ။",
+        url: "assets/media/05_myanmar_lakeside.jpg",
+        createdAt: new Date(Date.now() - 3600000 * 5).toISOString(),
+        isSample: true
+      },
+      {
+        id: "sample_2",
+        guestName: "ကိုဇော်လင်းထွန်း",
+        caption: "ပွဲအရမ်းခမ်းနားပြီး စုံတွဲလေးလည်း အရမ်းကျက်သရေရှိပါတယ်ဗျာ။ ပျော်ရွှင်သော မိသားစုဘဝ ပိုင်ဆိုင်ပါစေ။",
+        url: "assets/media/07_myanmar_pavilion_portrait.jpg",
+        createdAt: new Date(Date.now() - 3600000 * 3).toISOString(),
+        isSample: true
+      },
+      {
+        id: "sample_3",
+        guestName: "မဆုမြတ်နိုး နှင့် သူငယ်ချင်းများ",
+        caption: "အရမ်းလှတဲ့ မင်္ဂလာပွဲလေးပါရှင်။ ညကျရင် ဒီပုံလေးတွေကြည့်ပြီး ပျော်ရွှင်ကြပါစေ!",
+        url: "assets/media/03_western_flower_portrait.jpg",
+        createdAt: new Date(Date.now() - 3600000 * 2).toISOString(),
+        isSample: true
+      },
+      {
+        id: "sample_4",
+        guestName: "ကိုသက်ပိုင်ဦး",
+        caption: "Congratulations ပါ သူငယ်ချင်းတို့ရေ — ထာဝရ အေးချမ်းပျော်ရွှင်ကြပါစေ။",
+        url: "assets/media/08_myanmar_bagan_sunset.jpg",
+        createdAt: new Date(Date.now() - 3600000 * 1).toISOString(),
+        isSample: true
+      }
+    ];
+
+    // ---------- IndexedDB Local Storage for Demo Uploads (Handles dozens of real photos smoothly!) ----------
+    const DB_NAME = "WeddingLiveMemoriesDB_v1";
+    const STORE_NAME = "photos";
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME, { keyPath: "id" });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function dbGetAll() {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const req = tx.objectStore(STORE_NAME).getAll();
+        req.onsuccess = () => resolve((req.result || []).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt)));
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function dbPut(item) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).put(item);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function dbDelete(id) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).delete(id);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    async function dbClear() {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).clear();
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    }
+
+    // ---------- Config Helpers ----------
+    function getActiveScriptUrl() {
+      return (localStorage.getItem("mem_apps_script_url") || MEMORY_CONFIG.appsScriptUrl || "").trim();
+    }
+    function getActivePin() {
+      return (localStorage.getItem("mem_event_pin") || MEMORY_CONFIG.defaultPin || "1205").trim();
+    }
+
+    const MM_DIGITS = ['၀','၁','၂','၃','၄','၅','၆','၇','၈','၉'];
+    function toMM(n) { return String(n).replace(/\d/g, d => MM_DIGITS[Number(d)]); }
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+    function showToast(msg) {
+      const el = document.getElementById('toastEl');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    let allMemories = [];
+    let preparedUploads = []; // { dataUrl, origKB, compKB }
+
+    function updateModeUI() {
+      const url = getActiveScriptUrl();
+      const badge = document.getElementById('modeBadge');
+      const lbl = document.getElementById('modeLabel');
+      if (url) {
+        badge.classList.remove('demo');
+        lbl.textContent = "Live Cloud (Google Drive)";
+      } else {
+        badge.classList.add('demo');
+        lbl.textContent = "စမ်းသပ်မုဒ် (Local Demo)";
+      }
+    }
+
+    async function loadMemories() {
+      updateModeUI();
+      const url = getActiveScriptUrl();
+      const grid = document.getElementById('photoGrid');
+      grid.innerHTML = '<div style="grid-column:1/-1; text-align:center; padding:30px; color:var(--muted);">ဓာတ်ပုံများ ဖွင့်နေပါသည်...</div>';
+
+      if (url) {
+        try {
+          const res = await fetch(url);
+          const data = await res.json();
+          if (data.ok && Array.isArray(data.photos)) {
+            allMemories = data.photos.length ? data.photos : SAMPLE_MEMORIES;
+            renderWall();
+            return;
+          }
+        } catch (err) {
+          showToast("Google Drive ချိတ်ဆက်မှု မအောင်မြင်ပါ — Local Demo ပြသထားပါသည်");
+        }
+      }
+
+      const localItems = await dbGetAll();
+      allMemories = [...localItems, ...SAMPLE_MEMORIES];
+      renderWall();
+    }
+
+    function formatTimeAgo(iso) {
+      const mins = Math.max(1, Math.floor((Date.now() - new Date(iso).getTime()) / 60000));
+      if (mins < 60) return `လွန်ခဲ့သော ${toMM(mins)} မိနစ်`;
+      const hrs = Math.floor(mins / 60);
+      if (hrs < 24) return `လွန်ခဲ့သော ${toMM(hrs)} နာရီ`;
+      return `လွန်ခဲ့သော ${toMM(Math.floor(hrs/24))} ရက်`;
+    }
+
+    function renderWall() {
+      const grid = document.getElementById('photoGrid');
+      document.getElementById('wallStats').textContent = `စုစုပေါင်း ${toMM(allMemories.length)} ပုံ မျှဝေထားပြီး`;
+      grid.innerHTML = allMemories.map((m, idx) => `
+        <article class="mem-card">
+          <div class="mem-img-wrap" onclick="openCinemaSlideshow(${idx})">
+            <img src="${m.url}" alt="${escapeHtml(m.guestName)}" loading="lazy">
+            ${!m.isSample ? `<button type="button" class="mem-del" onclick="event.stopPropagation(); deleteLocalMemory('${m.id}')">✕ ဖျက်ရန်</button>` : ''}
+          </div>
+          <div class="mem-body">
+            <div class="mem-top">
+              <div class="mem-guest">${escapeHtml(m.guestName)}</div>
+              <div class="mem-time">${formatTimeAgo(m.createdAt)}</div>
+            </div>
+            <p class="mem-cap">${escapeHtml(m.caption || "မင်္ဂလာအမှတ်တရ ဓာတ်ပုံ")}</p>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    async function deleteLocalMemory(id) {
+      await dbDelete(id);
+      showToast("ဓာတ်ပုံကို ဖျက်ပြီးပါပြီ");
+      loadMemories();
+    }
+
+    // ---------- Client-Side Image Auto-Compression (1600px JPEG ~350KB) ----------
+    function compressImageFile(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const MAX_DIM = 1600;
+            let w = img.width, h = img.height;
+            if (w > MAX_DIM || h > MAX_DIM) {
+              if (w >= h) { h = Math.round(h * (MAX_DIM / w)); w = MAX_DIM; }
+              else { w = Math.round(w * (MAX_DIM / h)); h = MAX_DIM; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+            const compBytes = Math.round((dataUrl.length * 3) / 4);
+            resolve({
+              dataUrl,
+              origKB: Math.round(file.size / 1024),
+              compKB: Math.round(compBytes / 1024)
+            });
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleFilesSelected(fileList) {
+      const files = Array.from(fileList || []).slice(0, 5);
+      if (!files.length) return;
+      const strip = document.getElementById('previewStrip');
+      strip.innerHTML = '<small style="color:var(--muted);">ပုံများကို အရွယ်အစားချုံ့နေပါသည်...</small>';
+      preparedUploads = [];
+      for (const f of files) {
+        try {
+          const item = await compressImageFile(f);
+          preparedUploads.push(item);
+        } catch (e) {}
+      }
+      strip.innerHTML = preparedUploads.map(p => `
+        <div class="prev-chip">
+          <img src="${p.dataUrl}" alt="preview">
+          <span>${p.origKB}→${p.compKB} KB</span>
+        </div>
+      `).join('');
+    }
+
+    function openUploadModal() {
+      // Pre-fill guest name if ?to=... was passed from invitation
+      const p = new URLSearchParams(window.location.search);
+      const guest = (p.get('to') || '').trim();
+      if (guest && !document.getElementById('upName').value) {
+        document.getElementById('upName').value = guest;
+      }
+      document.getElementById('upPin').value = getActivePin();
+      document.getElementById('uploadModal').classList.add('show');
+    }
+    function closeUploadModal() {
+      document.getElementById('uploadModal').classList.remove('show');
+    }
+
+    async function handleUploadSubmit(e) {
+      e.preventDefault();
+      if (!preparedUploads.length) {
+        showToast("ကျေးဇူးပြု၍ ဓာတ်ပုံ အနည်းဆုံး ၁ ပုံ ရွေးချယ်ပါ");
+        return;
+      }
+      const guestName = document.getElementById('upName').value.trim();
+      const caption = document.getElementById('upCaption').value.trim();
+      const pin = document.getElementById('upPin').value.trim();
+      const expectedPin = getActivePin();
+
+      if (expectedPin && pin !== expectedPin) {
+        showToast("Event PIN နံပါတ် မှားယွင်းနေပါသည် (PIN: " + expectedPin + ")");
+        return;
+      }
+
+      const btn = document.getElementById('btnUploadSubmit');
+      btn.disabled = true;
+      btn.textContent = "တင်နေပါသည်...";
+
+      const scriptUrl = getActiveScriptUrl();
+      let successCount = 0;
+
+      for (let i = 0; i < preparedUploads.length; i++) {
+        const p = preparedUploads[i];
+        btn.textContent = `ပုံ (${i+1}/${preparedUploads.length}) တင်နေပါသည်...`;
+
+        if (scriptUrl) {
+          try {
+            // Using text/plain avoids CORS preflight issues with Google Apps Script
+            const res = await fetch(scriptUrl, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({
+                action: "uploadPhoto",
+                pin, guestName, caption,
+                imageBase64: p.dataUrl
+              })
+            });
+            const data = await res.json();
+            if (data.ok) successCount++;
+            else showToast(data.error || "Upload မအောင်မြင်ပါ");
+          } catch (err) {
+            showToast("ကွန်ရက်ချိတ်ဆက်မှု စစ်ဆေးပါ");
+          }
+        } else {
+          await dbPut({
+            id: "local_" + Date.now() + "_" + i,
+            guestName, caption,
+            url: p.dataUrl,
+            createdAt: new Date().toISOString()
+          });
+          successCount++;
+        }
+      }
+
+      btn.disabled = false;
+      btn.textContent = "✦ ဓာတ်ပုံနံရံပေါ် တင်မယ်";
+
+      if (successCount > 0) {
+        preparedUploads = [];
+        document.getElementById('previewStrip').innerHTML = '';
+        document.getElementById('upFiles').value = '';
+        document.getElementById('upCaption').value = '';
+        closeUploadModal();
+        showToast(`အမှတ်တရဓာတ်ပုံ ${toMM(successCount)} ပုံ တင်ပြီးပါပြီ!`);
+        await loadMemories();
+      }
+    }
+
+    // ---------- Night-Of Cinematic Slideshow Player + Soft Harp Audio ----------
+    let cinemaIdx = 0;
+    let cinemaTimer = null;
+    let cinemaPlaying = true;
+    let audioCtx = null;
+    let musicOn = false;
+    let musicTimer = null;
+    let noteStep = 0;
+    const NOTES = [261.63, 329.63, 392.00, 523.25, 440.00, 392.00, 329.63, 293.66];
+
+    function startHarpMusic() {
+      if (musicOn) return;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        musicOn = true;
+        document.getElementById('btnCinemaMusic').textContent = "♪ တေးဂီတ ပိတ်";
+        const loop = () => {
+          if (!musicOn) return;
+          const now = audioCtx.currentTime;
+          const f = NOTES[noteStep++ % NOTES.length];
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.06, now + 0.06);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(now); osc.stop(now + 1.9);
+          musicTimer = setTimeout(loop, 1050);
+        };
+        loop();
+      } catch (e) {}
+    }
+
+    function stopHarpMusic() {
+      musicOn = false;
+      if (musicTimer) clearTimeout(musicTimer);
+      document.getElementById('btnCinemaMusic').textContent = "♪ တေးဂီတ ဖွင့်";
+    }
+
+    function toggleCinemaMusic() {
+      if (musicOn) stopHarpMusic(); else startHarpMusic();
+    }
+
+    function openCinemaSlideshow(startIdx) {
+      if (!allMemories.length) return;
+      cinemaIdx = startIdx || 0;
+      cinemaPlaying = true;
+      document.getElementById('cinemaOverlay').classList.add('show');
+      renderCinemaSlide();
+      startHarpMusic();
+      scheduleCinemaNext();
+    }
+
+    function closeCinemaSlideshow() {
+      document.getElementById('cinemaOverlay').classList.remove('show');
+      if (cinemaTimer) clearTimeout(cinemaTimer);
+      stopHarpMusic();
+    }
+
+    function renderCinemaSlide() {
+      const m = allMemories[cinemaIdx];
+      const img = document.getElementById('cinemaImg');
+      img.style.animation = 'none';
+      void img.offsetWidth; // trigger reflow for smooth Ken Burns restart
+      img.src = m.url;
+      img.style.animation = 'kenBurns 6.5s ease-in-out forwards';
+      document.getElementById('cinemaCounter').textContent = `${toMM(cinemaIdx + 1)} / ${toMM(allMemories.length)}`;
+      document.getElementById('cinemaGuest').textContent = "♥ " + m.guestName;
+      document.getElementById('cinemaText').textContent = m.caption || "မင်္ဂလာအမှတ်တရ ဓာတ်ပုံ";
+      document.getElementById('btnCinemaPlay').textContent = cinemaPlaying ? "❚❚ ခဏရပ်" : "▶ ဆက်ဖွင့်";
+    }
+
+    function scheduleCinemaNext() {
+      if (cinemaTimer) clearTimeout(cinemaTimer);
+      if (!cinemaPlaying) return;
+      cinemaTimer = setTimeout(() => {
+        cinemaIdx = (cinemaIdx + 1) % allMemories.length;
+        renderCinemaSlide();
+        scheduleCinemaNext();
+      }, 5500);
+    }
+
+    function stepCinema(dir) {
+      cinemaIdx = (cinemaIdx + dir + allMemories.length) % allMemories.length;
+      renderCinemaSlide();
+      if (cinemaPlaying) scheduleCinemaNext();
+    }
+
+    function toggleCinemaAuto() {
+      cinemaPlaying = !cinemaPlaying;
+      document.getElementById('btnCinemaPlay').textContent = cinemaPlaying ? "❚❚ ခဏရပ်" : "▶ ဆက်ဖွင့်";
+      if (cinemaPlaying) scheduleCinemaNext(); else clearTimeout(cinemaTimer);
+    }
+
+    // ---------- Browser-Based 7-Day Keepsake Video Renderer (HTML5 Canvas + MediaRecorder) ----------
+    let isRenderingVideo = false;
+
+    function openVideoExportModal() {
+      document.getElementById('videoModal').classList.add('show');
+      drawIntroCardOnCanvas(document.getElementById('exportCanvas').getContext('2d'), 1280, 720, 1);
+    }
+    function closeVideoModal() {
+      document.getElementById('videoModal').classList.remove('show');
+    }
+
+    function drawIntroCardOnCanvas(ctx, W, H, alpha) {
+      ctx.save();
+      const grad = ctx.createRadialGradient(W/2, H/2, 60, W/2, H/2, W*0.75);
+      grad.addColorStop(0, '#5A0E1B');
+      grad.addColorStop(1, '#1E0408');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = '#DFC07C';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(28, 28, W - 56, H - 56);
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(42, 42, W - 84, H - 84);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#DFC07C';
+      ctx.font = '600 26px "Cormorant Garamond", serif';
+      ctx.fillText('WEDDING KEEPSAKE FILM', W/2, H*0.30);
+
+      ctx.fillStyle = '#FFF8EB';
+      ctx.font = '700 50px "Noto Serif Myanmar", "Padauk", serif';
+      ctx.fillText(MEMORY_CONFIG.coupleTitle, W/2, H*0.47);
+
+      ctx.fillStyle = '#F0D594';
+      ctx.font = '400 28px "Padauk", sans-serif';
+      ctx.fillText(MEMORY_CONFIG.weddingDateText, W/2, H*0.60);
+
+      ctx.fillStyle = '#D9C3A3';
+      ctx.font = '400 22px "Padauk", sans-serif';
+      ctx.fillText('မင်္ဂလာပွဲ အမှတ်တရ ဓာတ်ပုံများနှင့် ဆုမွန်ကောင်းများ', W/2, H*0.73);
+      ctx.restore();
+    }
+
+    function drawOutroCardOnCanvas(ctx, W, H, alpha) {
+      ctx.save();
+      const grad = ctx.createRadialGradient(W/2, H/2, 60, W/2, H/2, W*0.75);
+      grad.addColorStop(0, '#4F0C18');
+      grad.addColorStop(1, '#180306');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = '#DFC07C';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(28, 28, W - 56, H - 56);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#DFC07C';
+      ctx.font = '600 28px "Cormorant Garamond", serif';
+      ctx.fillText('THANK YOU FOR CELEBRATING WITH US', W/2, H*0.36);
+
+      ctx.fillStyle = '#FFF8EB';
+      ctx.font = '700 44px "Noto Serif Myanmar", "Padauk", serif';
+      ctx.fillText('အထူးကျေးဇူးတင်ရှိပါသည်', W/2, H*0.52);
+
+      ctx.fillStyle = '#F0D594';
+      ctx.font = '400 26px "Padauk", sans-serif';
+      ctx.fillText(MEMORY_CONFIG.coupleTitle, W/2, H*0.65);
+      ctx.restore();
+    }
+
+    function loadImgForCanvas(url) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = url;
+      });
+    }
+
+    async function renderKeepsakeVideo() {
+      if (isRenderingVideo) return;
+      if (typeof MediaRecorder === 'undefined') {
+        showToast("ဤ Browser သည် Video Export မပံ့ပိုးပါ — Chrome/Edge ဖြင့် စမ်းကြည့်ပါ");
+        return;
+      }
+      isRenderingVideo = true;
+      const btn = document.getElementById('btnStartRender');
+      const dlBtn = document.getElementById('btnDownloadVideo');
+      const bar = document.getElementById('exportProgressBar');
+      const status = document.getElementById('exportStatus');
+      btn.disabled = true;
+      dlBtn.style.display = 'none';
+      status.textContent = "ဓာတ်ပုံများ ပြင်ဆင်နေပါသည်...";
+
+      const canvas = document.getElementById('exportCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+
+      // Load up to 12 photos for quick demo rendering
+      const subset = allMemories.slice(0, 12);
+      const loaded = [];
+      for (const m of subset) {
+        const im = await loadImgForCanvas(m.url);
+        if (im) loaded.push({ ...m, img: im });
+      }
+
+      const stream = canvas.captureStream(30);
+      const mime = MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm';
+      const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 3500000 });
+      const chunks = [];
+      rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
+
+      const donePromise = new Promise((resolve) => {
+        rec.onstop = () => resolve(new Blob(chunks, { type: 'video/webm' }));
+      });
+
+      rec.start();
+      const FPS = 30;
+      const INTRO_FRAMES = 75;  // 2.5s
+      const SLIDE_FRAMES = 95;  // ~3.2s per photo
+      const OUTRO_FRAMES = 75;  // 2.5s
+      const totalFrames = INTRO_FRAMES + loaded.length * SLIDE_FRAMES + OUTRO_FRAMES;
+      let frameNow = 0;
+
+      const waitFrame = () => new Promise(r => setTimeout(r, 1000 / FPS));
+
+      // 1. Intro Card
+      status.textContent = "အဖွင့် ဖိတ်စာကတ် ရိုက်ကူးနေပါသည်...";
+      for (let f = 0; f < INTRO_FRAMES; f++) {
+        const a = Math.min(1, f / 20);
+        drawIntroCardOnCanvas(ctx, W, H, a);
+        frameNow++;
+        bar.style.width = Math.round((frameNow / totalFrames) * 100) + '%';
+        await waitFrame();
+      }
+
+      // 2. Guest Memory Slides with Gentle Zoom + Caption Overlay
+      for (let idx = 0; idx < loaded.length; idx++) {
+        const item = loaded[idx];
+        status.textContent = `အမှတ်တရပုံ (${toMM(idx+1)}/${toMM(loaded.length)}) ဗီဒီယိုထည့်သွင်းနေပါသည်...`;
+        for (let f = 0; f < SLIDE_FRAMES; f++) {
+          const t = f / SLIDE_FRAMES;
+          const zoom = 1.0 + t * 0.07;
+          ctx.fillStyle = '#140407';
+          ctx.fillRect(0, 0, W, H);
+
+          // Cover fit with gentle Ken Burns zoom
+          const scale = Math.max(W / item.img.width, H / item.img.height) * zoom;
+          const dw = item.img.width * scale;
+          const dh = item.img.height * scale;
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, f / 12);
+          ctx.drawImage(item.img, (W - dw)/2, (H - dh)/2, dw, dh);
+
+          // Elegant bottom caption bar
+          const bGrad = ctx.createLinearGradient(0, H - 210, 0, H);
+          bGrad.addColorStop(0, 'rgba(18,5,8,0)');
+          bGrad.addColorStop(0.5, 'rgba(18,5,8,0.78)');
+          bGrad.addColorStop(1, 'rgba(18,5,8,0.94)');
+          ctx.fillStyle = bGrad;
+          ctx.fillRect(0, H - 210, W, 210);
+
+          // Gold accent border
+          ctx.strokeStyle = 'rgba(223,192,124,0.85)';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(20, 20, W - 40, H - 40);
+
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#F5DC8E';
+          ctx.font = '700 30px "Noto Serif Myanmar", "Padauk", serif';
+          ctx.fillText('♥ ' + item.guestName, W/2, H - 96);
+
+          ctx.fillStyle = '#FFF8EB';
+          ctx.font = '400 22px "Padauk", sans-serif';
+          const shortCap = (item.caption || '').slice(0, 68) + ((item.caption || '').length > 68 ? '...' : '');
+          ctx.fillText(shortCap, W/2, H - 52);
+          ctx.restore();
+
+          frameNow++;
+          bar.style.width = Math.round((frameNow / totalFrames) * 100) + '%';
+          await waitFrame();
+        }
+      }
+
+      // 3. Outro Card
+      status.textContent = "အပိတ် ကျေးဇူးတင်လွှာ ရိုက်ကူးနေပါသည်...";
+      for (let f = 0; f < OUTRO_FRAMES; f++) {
+        drawOutroCardOnCanvas(ctx, W, H, Math.min(1, f / 18));
+        frameNow++;
+        bar.style.width = Math.round((frameNow / totalFrames) * 100) + '%';
+        await waitFrame();
+      }
+
+      rec.stop();
+      const blob = await donePromise;
+      const url = URL.createObjectURL(blob);
+      dlBtn.href = url;
+      dlBtn.style.display = 'inline-block';
+      status.textContent = `✦ အမှတ်တရ Video (${(blob.size/1024/1024).toFixed(1)} MB) ထုတ်လုပ်ပြီးပါပြီ! Download ဆွဲကြည့်နိုင်ပါပြီ`;
+      btn.disabled = false;
+      btn.textContent = "↻ Video ထပ်ထုတ်မယ်";
+      isRenderingVideo = false;
+    }
+
+    // ---------- Host Settings Modal ----------
+    function openSettingsModal() {
+      document.getElementById('cfgScriptUrl').value = getActiveScriptUrl();
+      document.getElementById('cfgPin').value = getActivePin();
+      document.getElementById('settingsModal').classList.add('show');
+    }
+    function closeSettingsModal() {
+      document.getElementById('settingsModal').classList.remove('show');
+    }
+    function saveHostSettings() {
+      const u = document.getElementById('cfgScriptUrl').value.trim();
+      const p = document.getElementById('cfgPin').value.trim() || "1205";
+      if (u) localStorage.setItem("mem_apps_script_url", u);
+      else localStorage.removeItem("mem_apps_script_url");
+      localStorage.setItem("mem_event_pin", p);
+      closeSettingsModal();
+      showToast("Setting များ သိမ်းဆည်းပြီးပါပြီ");
+      loadMemories();
+    }
+    function toggleHostModeration() {
+      document.body.classList.toggle('host-mode');
+      closeSettingsModal();
+      showToast(document.body.classList.contains('host-mode') ? "ပုံဖျက်မုဒ် ဖွင့်ထားပါသည်" : "ပုံဖျက်မုဒ် ပိတ်လိုက်ပါပြီ");
+    }
+    async function resetDemoMemories() {
+      await dbClear();
+      closeSettingsModal();
+      showToast("စမ်းသပ်ပုံများ ပြန်ရှင်းလင်းပြီးပါပြီ");
+      loadMemories();
+    }
+
+    document.addEventListener('DOMContentLoaded', loadMemories);
+  </script>
+</body>
+</html>
+

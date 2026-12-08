@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Myanmar:wght@400;600;700&family=Padauk:wght@400;700&display=swap');
+/* Myanmar lacquer, gold and traditional floral details. */
+:root { --royal-wine:#370916; --royal-gold:#d8ba70; }
+body, button, input, textarea, select { font-family:"Noto Serif Myanmar","Myanmar Text","Padauk",serif; }
+h1,h2,h3,.brand-text strong { font-family:"Noto Serif Myanmar","Myanmar Text",serif; line-height:1.65; }
+.sec-title::after { content:"❧  ✦  ❧"; display:block; margin:.35em auto 0; color:#aa812f; font-family:Georgia,serif; font-size:.38em; letter-spacing:.22em; line-height:1.5; }
+.hero h1 { line-height:1.6; }
+.topbar { background:rgba(48,7,18,.97); border-bottom:3px double #c6a65f; }
+.topbar .brand-text strong, .topbar .nav-links a { color:#fff4da; }
+.topbar .brand-text span { color:#e0c584; }
+.topbar .nav-links a:hover { color:#f1d789; }
+.topbar .nav-cta { background:linear-gradient(125deg,#e9d397,#b38a41); color:#3c1018 !important; }
+.hero { isolation:isolate; background:radial-gradient(ellipse at 78% 32%,#721a2c 0,#400b19 44%,#280710 100%); border-bottom:5px double #c6a65f; }
+.hero::before,.hero::after { content:""; position:absolute; z-index:-1; width:min(27vw,260px); height:min(27vw,260px); background:url("https://shwenaethit.github.io/assets/studio/art/gold-kanote-transparent.webp") center / contain no-repeat; opacity:.25; pointer-events:none; }
+.hero::before { left:-50px; top:-55px; }
+.hero::after { right:-50px; bottom:-55px; transform:rotate(180deg); }
+.hero h1 { color:#fff3d8; text-shadow:0 2px 15px #10000888; }
+.hero .hero-kicker { color:#efd28a; }
+.hero .hero-sub { color:#f2e0c8; }
+.hero .btn-main { background:linear-gradient(125deg,#f5e2a8,#c6a150); color:#42111b; border:1px solid #f5dfa2; }
+.hero .btn-ghost { color:#fff0cf; background:#3b0d18; border-color:#c8aa68; }
+.hero .trust-pill { color:#f3dfb5; border-color:#bd9b5b; background:#3a0a18aa; }
+.env-caption-top,.env-hint { color:#f1dbaa; }
+.env-palette { color:#f0ddb4; }
+.env-reset-btn { color:#fff5da; border-color:#d5b772; }
+.sec-title { color:#57111f; }
+.design-card { border:1px solid #cbb077; border-radius:8px; background:#fffaf0; box-shadow:0 9px 28px #4a24151c; }
+.design-card:hover { border-color:#a47725; box-shadow:0 16px 36px #5a221b32; }
+.design-thumb { border:5px solid #ead5a5; outline:1px solid #a78645; outline-offset:-5px; }
+.design-body { border-top:2px solid #ac8745; }
+.event-tabs .etab.active,.fbtn.active { background:#651327; border-color:#c9a75f; color:#fff2d2; }
+.royal-invite { font-family:"Noto Serif Myanmar","Myanmar Text","Padauk",serif; }
+.royal-invite .mm-heading,.royal-invite .guest-to-name,.royal-invite .signature { font-family:"Noto Serif Myanmar","Myanmar Text",serif; line-height:1.8; }
+.royal-invite .mm-heading::after { content:"❧ ✦ ❧"; display:block; color:var(--accent,#bb9346); font:14px/1.5 Georgia,serif; letter-spacing:.2em; margin:.4em auto; }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { scroll-behavior:auto !important; } }

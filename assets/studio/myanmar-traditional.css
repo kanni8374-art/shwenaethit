@@ -1,0 +1,15 @@
+/* Traditional Burmese invitation treatment for almsgiving and birthday pages. */
+body[data-event="soonkat"], body[data-event="birthday"] { --page-bg:#3f0b12; --shell-bg:#6a1422; --heading:#7b1b21; --accent:#b68b2d; --ink:#382116; --ink-muted:#76543b; --frame-border:2.5px solid #c9a54d; --frame-inner-border:1px solid rgba(184,138,30,.48); --hero-border:3px solid #c9a54d; --cover-bg:radial-gradient(circle at center,#65121b 0%,#2d060c 100%); --btn-bg:linear-gradient(135deg,#781522,#b68b2d); }
+body[data-event="soonkat"] .page-frame, body[data-event="birthday"] .page-frame { border-radius:6px; box-shadow:0 0 0 5px rgba(212,175,55,.10), inset 0 0 0 1px rgba(184,138,30,.38), 0 16px 40px rgba(42,7,12,.18); }
+body[data-event="soonkat"] .mm-heading, body[data-event="birthday"] .mm-heading { text-shadow:0 1px 0 #fff6df; }
+body[data-event="soonkat"] .section-vine, body[data-event="birthday"] .section-vine { opacity:.92; }
+body[data-event="soonkat"] .traditional-alms-art { aspect-ratio:3/2 !important; }
+body[data-event="soonkat"] .traditional-alms-art img { object-fit:contain !important; border-radius:0 !important; }
+body[data-event="soonkat"] .leaf-emblem { width:84px; height:76px; object-fit:contain; }
+body[data-event="birthday"] .traditional-birthday-art { aspect-ratio:0.707 !important; overflow:hidden; border-radius:0 !important; }
+body[data-event="birthday"] .traditional-birthday-art > img { object-fit:cover !important; border-radius:0 !important; }
+body[data-event="birthday"] .birthday-frame-caption { position:absolute; inset:25% 12% auto; display:grid; gap:10px; text-align:center; color:#7b1b21; font-family:'Noto Serif Myanmar',serif; text-shadow:0 1px #fff4d4; }
+body[data-event="birthday"] .birthday-frame-caption span { font-size:clamp(15px,2.2vw,24px); }
+body[data-event="birthday"] .birthday-frame-caption strong { font-size:clamp(24px,4vw,42px); }
+body[data-event="birthday"] .page-frame { background-image:linear-gradient(rgba(255,250,239,.88),rgba(255,250,239,.92)),url('art/gold-kanote-transparent.webp'); background-size:auto,100% auto; background-repeat:no-repeat; background-position:center top; }
+

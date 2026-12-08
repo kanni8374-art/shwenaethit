@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ဧည့်သည်နာမည်ပါ Link များ ထုတ်ပေးသည့်ကိရိယာ · Guest Link Generator</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+Myanmar:wght@600;700&family=Padauk:wght@400;700&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Padauk', sans-serif; background: #FAF6EE; color: #2A1E17; padding: 28px 16px; line-height: 1.7; }
+    .wrap { max-width: 760px; margin: 0 auto; background: #fff; border: 1.5px solid #E2D3BA; border-radius: 18px; padding: 26px 22px; box-shadow: 0 12px 32px rgba(42,30,23,0.08); }
+    h1 { font-family: 'Noto Serif Myanmar', serif; font-size: 22px; color: #6A1422; margin-bottom: 6px; }
+    p.sub { font-size: 14px; color: #6E5C4F; margin-bottom: 18px; }
+    label { display: block; font-size: 13.5px; font-weight: 700; color: #6A1422; margin: 12px 0 5px; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #D9C6A8; border-radius: 10px; font-family: inherit; font-size: 14px; background: #FCF9F3; }
+    textarea { min-height: 130px; }
+    .btn { margin-top: 14px; background: #6A1422; color: #FFF8EB; border: none; padding: 11px 22px; border-radius: 10px; font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
+    .btn:hover { opacity: 0.92; }
+    .out { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+    .row { background: #FAF6EE; border: 1px solid #E4D6BE; border-radius: 12px; padding: 12px 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .row strong { color: #6A1422; font-size: 14.5px; display: block; }
+    .row small { color: #6E5C4F; word-break: break-all; font-size: 12px; }
+    .copy-sm { background: #B68B2D; color: #fff; border: none; padding: 6px 14px; border-radius: 8px; font-family: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>ဧည့်သည်တစ်ဦးချင်းစီအတွက် နာမည်ပါ Link ထုတ်ရန်</h1>
+    <p class="sub">ဧည့်သည်နာမည်များကို တစ်ကြောင်းလျှင် တစ်ဦးနှုန်းဖြင့် ရိုက်ထည့်လိုက်ရုံဖြင့် Viber / Messenger တွင် ပို့နိုင်မည့် ကိုယ်ပိုင် Link များ ချက်ချင်းထုတ်ပေးပါမည်။</p>
+
+    <label for="baseUrl">ဖိတ်စာ URL (ဥပမာ GitHub Pages တင်ပြီးရလာသော Link)</label>
+    <input type="text" id="baseUrl" value="" placeholder="https://username.github.io/wedding/theme-01-royal-gold.html">
+
+    <label for="themePick">သို့မဟုတ် ဒီဖိုလ်ဒါထဲမှ Theme ရွေးရန်</label>
+    <select id="themePick" onchange="syncUrl()">
+      <optgroup label="မင်္ဂလာဆောင် (၈ မျိုး)">
+        <option value="theme-01-royal-gold.html">မင်္ဂလာဆောင် 01. ရွှေမြန်မာ ဂန္ထဝင် (Royal Burmese Gold)</option>
+        <option value="theme-02-sage-botanical.html">မင်္ဂလာဆောင် 02. သဘာဝ စိမ်းနုရောင် (Sage Green & Botanical)</option>
+        <option value="theme-03-dusty-rose.html">မင်္ဂလာဆောင် 03. နှင်းဆီဖျော့ ရိုမန်းတစ် (Dusty Rose & Blush)</option>
+        <option value="theme-04-classic-ivory.html">မင်္ဂလာဆောင် 04. ဆင်စွယ်နှင့် ရှန်ပိန်ရောင် (Classic Ivory & Champagne)</option>
+        <option value="theme-05-emerald-luxury.html">မင်္ဂလာဆောင် 05. မြစိမ်းနှင့် ရွှေရောင် (Emerald & Gold Luxury)</option>
+        <option value="theme-06-navy-celestial.html">မင်္ဂလာဆောင် 06. နက်ပြာရောင် ခေတ်မီဟန် (Navy Blue & Silver Gold)</option>
+        <option value="theme-07-terracotta-bagan.html">မင်္ဂလာဆောင် 07. အုတ်ကြွပ်ရောင် နွေးထွေးဟန် (Terracotta & Bagan Rust)</option>
+        <option value="theme-08-pastel-lavender.html">မင်္ဂလာဆောင် 08. ခရမ်းနုရောင် စိတ်ကူးယဉ် (Pastel Lavender & Lilac)</option>
+      </optgroup>
+      <optgroup label="ရှင်ပြု၊ နားသ (၈ မျိုး)">
+        <option value="shinbyu-01-royal-gold.html">ရှင်ပြု၊ နားသ 01. ရွှေမြန်မာ ဂန္ထဝင် (Royal Burmese Gold)</option>
+        <option value="shinbyu-02-sage-botanical.html">ရှင်ပြု၊ နားသ 02. သဘာဝ စိမ်းနုရောင် (Sage Green & Botanical)</option>
+        <option value="shinbyu-03-dusty-rose.html">ရှင်ပြု၊ နားသ 03. နှင်းဆီဖျော့ ရိုမန်းတစ် (Dusty Rose & Blush)</option>
+        <option value="shinbyu-04-classic-ivory.html">ရှင်ပြု၊ နားသ 04. ဆင်စွယ်နှင့် ရှန်ပိန်ရောင် (Classic Ivory & Champagne)</option>
+        <option value="shinbyu-05-emerald-luxury.html">ရှင်ပြု၊ နားသ 05. မြစိမ်းနှင့် ရွှေရောင် (Emerald & Gold Luxury)</option>
+        <option value="shinbyu-06-navy-celestial.html">ရှင်ပြု၊ နားသ 06. နက်ပြာရောင် ခေတ်မီဟန် (Navy Blue & Silver Gold)</option>
+        <option value="shinbyu-07-terracotta-bagan.html">ရှင်ပြု၊ နားသ 07. အုတ်ကြွပ်ရောင် နွေးထွေးဟန် (Terracotta & Bagan Rust)</option>
+        <option value="shinbyu-08-pastel-lavender.html">ရှင်ပြု၊ နားသ 08. ခရမ်းနုရောင် စိတ်ကူးယဉ် (Pastel Lavender & Lilac)</option>
+      </optgroup>
+      <optgroup label="မင်္ဂလာဆွမ်းကပ် (၈ မျိုး)">
+        <option value="soonkat-01-royal-gold.html">မင်္ဂလာဆွမ်းကပ် 01. ရွှေမြန်မာ ဂန္ထဝင် (Royal Burmese Gold)</option>
+        <option value="soonkat-02-sage-botanical.html">မင်္ဂလာဆွမ်းကပ် 02. သဘာဝ စိမ်းနုရောင် (Sage Green & Botanical)</option>
+        <option value="soonkat-03-dusty-rose.html">မင်္ဂလာဆွမ်းကပ် 03. နှင်းဆီဖျော့ ရိုမန်းတစ် (Dusty Rose & Blush)</option>
+        <option value="soonkat-04-classic-ivory.html">မင်္ဂလာဆွမ်းကပ် 04. ဆင်စွယ်နှင့် ရှန်ပိန်ရောင် (Classic Ivory & Champagne)</option>
+        <option value="soonkat-05-emerald-luxury.html">မင်္ဂလာဆွမ်းကပ် 05. မြစိမ်းနှင့် ရွှေရောင် (Emerald & Gold Luxury)</option>
+        <option value="soonkat-06-navy-celestial.html">မင်္ဂလာဆွမ်းကပ် 06. နက်ပြာရောင် ခေတ်မီဟန် (Navy Blue & Silver Gold)</option>
+        <option value="soonkat-07-terracotta-bagan.html">မင်္ဂလာဆွမ်းကပ် 07. အုတ်ကြွပ်ရောင် နွေးထွေးဟန် (Terracotta & Bagan Rust)</option>
+        <option value="soonkat-08-pastel-lavender.html">မင်္ဂလာဆွမ်းကပ် 08. ခရမ်းနုရောင် စိတ်ကူးယဉ် (Pastel Lavender & Lilac)</option>
+      </optgroup>
+      <optgroup label="မွေးနေ့ဖိတ်စာ (၈ မျိုး)">
+        <option value="birthday-01-royal-gold.html">မွေးနေ့ဖိတ်စာ 01. ရွှေမြန်မာ ဂန္ထဝင် (Royal Burmese Gold)</option>
+        <option value="birthday-02-sage-botanical.html">မွေးနေ့ဖိတ်စာ 02. သဘာဝ စိမ်းနုရောင် (Sage Green & Botanical)</option>
+        <option value="birthday-03-dusty-rose.html">မွေးနေ့ဖိတ်စာ 03. နှင်းဆီဖျော့ ရိုမန်းတစ် (Dusty Rose & Blush)</option>
+        <option value="birthday-04-classic-ivory.html">မွေးနေ့ဖိတ်စာ 04. ဆင်စွယ်နှင့် ရှန်ပိန်ရောင် (Classic Ivory & Champagne)</option>
+        <option value="birthday-05-emerald-luxury.html">မွေးနေ့ဖိတ်စာ 05. မြစိမ်းနှင့် ရွှေရောင် (Emerald & Gold Luxury)</option>
+        <option value="birthday-06-navy-celestial.html">မွေးနေ့ဖိတ်စာ 06. နက်ပြာရောင် ခေတ်မီဟန် (Navy Blue & Silver Gold)</option>
+        <option value="birthday-07-terracotta-bagan.html">မွေးနေ့ဖိတ်စာ 07. အုတ်ကြွပ်ရောင် နွေးထွေးဟန် (Terracotta & Bagan Rust)</option>
+        <option value="birthday-08-pastel-lavender.html">မွေးနေ့ဖိတ်စာ 08. ခရမ်းနုရောင် စိတ်ကူးယဉ် (Pastel Lavender & Lilac)</option>
+      </optgroup>
+    </select>
+
+    <label for="namesBox">ဧည့်သည်နာမည်စာရင်း (တစ်ကြောင်း တစ်ဦး)</label>
+    <textarea id="namesBox">ဦးမင်းသူ နှင့် မိသားစု
+ကိုဇော်လင်းထွန်း
+မဆုမြတ်နိုး နှင့် ခင်ပွန်း
+ဒေါ်ခင်သီတာ</textarea>
+
+    <button class="btn" onclick="generateLinks()">✦ နာမည်ပါ Link များ ထုတ်မယ်</button>
+    <div class="out" id="outList"></div>
+  </div>
+
+  <script>
+    function syncUrl() {
+      const origin = window.location.href.replace(/[^/]*$/, '');
+      document.getElementById('baseUrl').value = origin + document.getElementById('themePick').value;
+    }
+    syncUrl();
+
+    function generateLinks() {
+      const base = document.getElementById('baseUrl').value.trim().split('?')[0];
+      const names = document.getElementById('namesBox').value.split('
+').map(s => s.trim()).filter(Boolean);
+      const out = document.getElementById('outList');
+      out.innerHTML = names.map((name, i) => {
+        const url = base + '?to=' + encodeURIComponent(name);
+        const msg = `မင်္ဂလာပါ ${name} ခင်ဗျာ — မင်္ဂလာဆွမ်းကပ်အခမ်းအနားသို့ ကြွရောက်ချီးမြှင့်ပေးပါရန် ဖိတ်ကြားအပ်ပါသည်။
+${url}`;
+        return `
+          <div class="row">
+            <div style="flex:1; min-width:220px;">
+              <strong>${i+1}. ${name} ထံသို့</strong>
+              <small>${url}</small>
+            </div>
+            <button class="copy-sm" onclick='copyTxt(${JSON.stringify(msg)})'>ဖိတ်စာစာသား + Link Copy</button>
+          </div>
+        `;
+      }).join('');
+    }
+    function copyTxt(t) {
+      if (navigator.clipboard) navigator.clipboard.writeText(t);
+      alert('Copy ကူးပြီးပါပြီ — Viber / Messenger တွင် Paste ချ၍ ပေးပို့နိုင်ပါသည်။');
+    }
+    generateLinks();
+  </script>
+</body>
+</html>
+

@@ -37,11 +37,27 @@
   const invitation = document.querySelector("#invitation");
   const art = document.querySelector("#invitation-art");
   const themeLabel = document.querySelector("#theme-label");
+  const copy = invitation.querySelector(".invitation-copy");
+  const previewTip = document.querySelector(".preview-tip");
+  const defaultTip = previewTip.textContent;
+
+  function fitInvitation() {
+    const maxSize = Math.max(7, Math.min(13, invitation.clientWidth * 0.031));
+    const minSize = Math.max(6, Math.min(9, invitation.clientWidth * 0.021));
+    let size = maxSize;
+    copy.style.fontSize = size + "px";
+    while (copy.scrollHeight > copy.clientHeight + 1 && size > minSize) {
+      size = Math.max(minSize, size - 0.5);
+      copy.style.fontSize = size + "px";
+    }
+    previewTip.textContent = copy.scrollHeight > copy.clientHeight + 1
+      ? "စာသားများ ရှည်နေပါသည်။ ဖိတ်စာပေါ် အပြည့်အစုံပေါ်စေရန် စာတိုအောင် ပြင်ပေးပါ။"
+      : defaultTip;
+  }
 
   for (const field of fields) {
     const key = field.dataset.field;
-    const fromLink = params.get(key);
-    field.value = fromLink !== null ? fromLink : (stored?.[key] ?? defaults[key]);
+    field.value = stored?.[key] ?? defaults[key];
   }
 
   function render() {
@@ -56,6 +72,7 @@
     document.querySelectorAll("[data-theme-choice]").forEach(button => {
       button.setAttribute("aria-pressed", String(button.dataset.themeChoice === theme));
     });
+    fitInvitation();
   }
 
   function save() {
@@ -78,38 +95,18 @@
     save();
   }
 
-  function shareUrl() {
-    const url = new URL("invite.html", window.location.href);
-    url.searchParams.set("theme", theme);
-    for (const field of fields) url.searchParams.set(field.dataset.field, field.value.trim());
-    return url.toString();
-  }
-
   fields.forEach(field => field.addEventListener("input", () => { render(); save(); }));
   document.querySelectorAll("[data-theme-choice]").forEach(button => {
     button.addEventListener("click", () => setTheme(button.dataset.themeChoice));
   });
-  document.querySelector("#print-button").addEventListener("click", () => window.print());
   document.querySelector("#reset-button").addEventListener("click", () => {
     for (const field of fields) field.value = defaults[field.dataset.field];
     try { localStorage.removeItem(storageKey); } catch { /* Continue with the visible defaults. */ }
     render();
     status.textContent = "နမူနာစာသားအတိုင်း ပြန်ထားပါပြီ။";
   });
-  document.querySelector("#share-button").addEventListener("click", async () => {
-    const url = shareUrl();
-    try {
-      if (navigator.share) {
-        await navigator.share({title: "မင်္ဂလာဖိတ်စာ — ရွှေနေ့သစ်", text: "ကျွန်တော်တို့ရဲ့ မင်္ဂလာဖိတ်စာကို ကြည့်ရှုပါ။", url});
-        status.textContent = "ဖိတ်စာလင့်ခ်ကို မျှဝေလိုက်ပါပြီ။";
-      } else {
-        await navigator.clipboard.writeText(url);
-        status.textContent = "ကိုယ်ပိုင်ဖိတ်စာလင့်ခ်ကို ကူးယူပြီးပါပြီ။";
-      }
-    } catch {
-      status.textContent = "လင့်ခ်ကူးယူမှု မအောင်မြင်ပါ။ Browser ခွင့်ပြုချက်ကို စစ်ဆေးပါ။";
-    }
-  });
 
   render();
+  if ("ResizeObserver" in window) new ResizeObserver(fitInvitation).observe(invitation);
+  else window.addEventListener("resize", fitInvitation);
 })();
