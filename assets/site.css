@@ -115,11 +115,11 @@ h1 em,h2 em{color:var(--gold);font-style:normal}
 .invite-divider{display:flex;align-items:center;justify-content:center;gap:8px;width:62%;margin:.25em 0;color:var(--accent);font-size:1em;flex-shrink:0}
 .invite-divider:before,.invite-divider:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--accent))}
 .invite-divider:after{background:linear-gradient(90deg,var(--accent),transparent)}
-.invite-hosts{margin:0 0 .25em;font-size:.88em;line-height:1.45;flex-shrink:0}
-.invite-announce{margin:0 0 .35em;font-size:.85em;line-height:1.45;flex-shrink:0}
-.invite-details{max-width:100%;font-size:.9em;line-height:1.5;flex-shrink:0}
+.invite-hosts{margin:0 0 .25em;font-size:.88em;line-height:1.8;flex-shrink:0}
+.invite-announce{margin:0 0 .35em;font-size:.85em;line-height:1.8;flex-shrink:0}
+.invite-details{max-width:100%;font-size:.9em;line-height:1.8;flex-shrink:0}
 .invite-details p{margin:0;overflow-wrap:anywhere}
-.invite-message{max-width:100%;margin:.35em 0 0;color:var(--accent);font-size:.85em;line-height:1.45;overflow-wrap:anywhere;flex-shrink:0}
+.invite-message{max-width:100%;margin:.35em 0 0;color:var(--accent);font-size:.85em;line-height:1.8;overflow-wrap:anywhere;flex-shrink:0}
 .preview-tip{max-width:430px;margin:12px auto 0;color:#837766;font-size:9px;line-height:1.8}
 .editor-footer{min-height:80px}
 @media(max-width:850px){.hero{gap:25px;min-height:570px}.hero-seal{right:0;bottom:9%}.editor-layout{grid-template-columns:minmax(280px,.85fr) minmax(310px,1fr);gap:28px}}

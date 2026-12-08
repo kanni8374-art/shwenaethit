@@ -631,7 +631,7 @@
 
   </style>
 <style>a[href="theme-09-midnight-silver.html"].design-thumb img{object-fit:contain;background:#07142f}a[href="theme-10-crimson-gold.html"].design-thumb img{object-fit:contain;background:#4a0710}</style>
-<link rel="stylesheet" href="assets/studio/royal-refresh.css?v=1">
+<link rel="stylesheet" href="assets/studio/royal-refresh.css?v=2">
 </head>
 <body>
 
@@ -805,10 +805,393 @@ let activeEvent='wedding', activeCategory='all';
 function applyCatalogFilters(){document.querySelectorAll('#designsGrid .design-card').forEach(card=>{card.hidden=card.dataset.ev!==activeEvent || (activeCategory!=='all' && card.dataset.cat!==activeCategory);});}
 function selectEventType(type,button){activeEvent=type;document.querySelectorAll('.etab').forEach(el=>el.classList.toggle('active',el===button));if(type==='soonkat'||type==='birthday'){activeCategory='traditional';document.querySelectorAll('.fbtn').forEach((el,i)=>el.classList.toggle('active',i===1));}else{activeCategory='all';document.querySelectorAll('.fbtn').forEach((el,i)=>el.classList.toggle('active',i===0));}applyCatalogFilters();}
 function filterDesigns(category,button){activeCategory=(activeEvent==='soonkat'||activeEvent==='birthday')?'traditional':category;document.querySelectorAll('.fbtn').forEach(el=>el.classList.toggle('active',el===button));applyCatalogFilters();}
-function updateGuestLinks(){const input=document.getElementById('guestNameInput');const guest=input?input.value.trim():'';try{sessionStorage.setItem('shwenaethit-preview-guest',guest);}catch(e){}document.querySelectorAll('a.theme-live-link[data-base]').forEach(a=>{a.href=a.dataset.base;});}
+function updateGuestLinks(){const input=document.getElementById('guestNameInput');const guest=input?input.value.trim():'';const hero=document.getElementById('heroEnvelopeGuest');if(hero)hero.textContent=guest?guest+' ထံသို့':'ဧည့်သည်တော် နှင့် မိသားစု ထံသို့';try{sessionStorage.setItem('shwenaethit-preview-guest',guest);}catch(e){}document.querySelectorAll('a.theme-live-link[data-base]').forEach(a=>{a.href=a.dataset.base;});}
 document.getElementById('guestNameInput')?.addEventListener('input',updateGuestLinks);
 document.addEventListener('DOMContentLoaded',()=>{applyCatalogFilters();updateGuestLinks();});
 </script>
+  <section class="sec" id="live-memories" style="padding-top:16px;">
+    <div class="lab-box">
+      <div class="lab-grid">
+        <div>
+          <div class="sec-kicker" style="color:#F3D98B; margin-bottom:6px;">SIGNATURE FEATURE · TEST IT LIVE</div>
+          <h2>ပွဲနေ့ Live Photo Wall နှင့်<br>၇ ရက်အကြာ Keepsake Video</h2>
+          <p>သာမန်ဖိတ်စာဝန်ဆောင်မှုများထက် တစ်ဆင့်မြင့်သော နိုင်ငံတကာအဆင့် အမှတ်တရစနစ်ကို ဝန်ဆောင်မှုမစမီ ယခုပင် တိုက်ရိုက်နှိပ်၍ စမ်းသပ်ကြည့်နိုင်ပါသည်။</p>
+          <ul class="lab-timeline">
+            <li>
+              <strong>၁။ ပွဲနေ့ခန်းမ (Table QR Scan &amp; Upload)</strong>
+              ဧည့်သည်များက စားပွဲတင် QR ကို Scan ဖတ်၍ မင်္ဂလာမောင်နှံနှင့် ရိုက်ထားသောပုံများကို Data မကုန်အောင် Auto-Compress ဖြင့် ချက်ချင်းတင်နိုင်သည်။
+            </li>
+            <li>
+              <strong>၂။ ပွဲနေ့ညချင်း (Instant Night-Of Slideshow)</strong>
+              ပွဲပြီး၍ ညဘက်အိမ်ပြန်ရောက်သည်နှင့် ဧည့်သည်တင်ထားသမျှပုံနှင့် ဆုတောင်းစာများကို တေးဂီတနှင့်အတူ ချက်ချင်းပြန်ကြည့်နိုင်သည်။
+            </li>
+            <li>
+              <strong>၃။ ပွဲပြီး ၇ ရက်အကြာ (Forever Keepsake Video)</strong>
+              ဖိတ်စာအဖွင့် + Pre-wedding + ပွဲနေ့ဧည့်သည်ပုံနှင့် ဆုမွန်ကောင်းများအားလုံးကို ပေါင်းစည်း၍ တစ်သက်တာသိမ်းနိုင်မည့် Video အဖြစ် ထုတ်ပေးသည်။
+            </li>
+          </ul>
+          <div class="lab-btns">
+            <a href="memories.html" class="btn-lab-gold">📸 Live Photo Wall &amp; Video ထုတ်စမ်းမယ် →</a>
+            <a href="table-qr-card.html" class="btn-lab-outline">🖨️ ခန်းမ QR ကတ် Print စမ်းမယ်</a>
+          </div>
+        </div>
+        <div class="lab-visual">
+          <img src="assets/og/og-theme-01.jpg" alt="Live Photo Wall Preview">
+          <div style="font-size:13px; color:#F5DC8E; font-weight:700;">✦ စမ်းသပ်ရန် Event PIN: 1205</div>
+          <div style="font-size:12px; color:#DEC9A8; margin-top:4px;">Server မလိုသေးဘဲ Local Demo ဖြင့် ချက်ချင်းစမ်းနိုင်သလို Google Drive / Sheets နှင့်လည်း ချိတ်ဆက်အသုံးပြုနိုင်ပါသည်။</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERNATIONAL QUALITY GUARANTEE (6 PILLARS) -->
+  <section class="sec-alt" id="quality">
+    <div class="sec">
+      <div class="sec-head">
+        <div class="sec-kicker">INTERNATIONAL QUALITY STANDARD</div>
+        <h2 class="sec-title">ကျွန်ုပ်တို့၏ အရည်အသွေး အာမခံချက် (၆) ချက်</h2>
+        <p class="sec-desc">နိုင်ငံတကာ ထိပ်တန်း Digital Stationery Studio များ၏ စံနှုန်းအတိုင်း ဝန်ဆောင်မှုအရည်အသွေးကို အာမခံပေးပါသည်။</p>
+      </div>
+      <div class="quality-grid">
+        <div class="q-card">
+          <strong>၁။ 100% Ad-Free &amp; 3-Second Speed</strong>
+          <p>ကြော်ငြာလုံးဝမပါ၊ ဘာ App မှ ဒေါင်းစရာမလိုဘဲ မြန်မာ Mobile Data လိုင်းနှေးချိန်မှာတောင် စက္ကန့်ပိုင်းအတွင်း ချောမွေ့စွာ ပွင့်ပါသည်။</p>
+        </div>
+        <div class="q-card">
+          <strong>၂။ Matching Visual Suite &amp; Kanote Art</strong>
+          <p>ဖိတ်စာအိတ်၊ ဖယောင်းတံဆိပ်၊ Link Preview မှသည် ခန်းမစားပွဲတင် QR ကတ်အထိ အရောင်နှင့် ပန်းကနုတ် တစ်သားတည်း ကျနလှပစေပါသည်။</p>
+        </div>
+        <div class="q-card">
+          <strong>၃။ Live Google Sheets &amp; Drive Sync</strong>
+          <p>ဧည့်သည် RSVP စာရင်း၊ ဆုမွန်ကောင်းစာ နှင့် ပွဲနေ့ဓာတ်ပုံများကို ပွဲရှင်၏ Google Sheet &amp; Drive ထဲသို့ အချိန်နှင့်တပြေးညီ သိမ်းဆည်းပေးနိုင်ပါသည်။</p>
+        </div>
+        <div class="q-card">
+          <strong>၄။ Wedding-Day &amp; 7-Day Keepsake Film</strong>
+          <p>ဖိတ်စာအဆင့်တွင် မရပ်ဘဲ ပွဲနေ့ညချင်း Photo Wall ကြည့်ရှုမှု နှင့် ၇ ရက်အကြာ အမှတ်တရ Video အထိ တစ်ဆက်တည်း တာဝန်ယူပေးပါသည်။</p>
+        </div>
+        <div class="q-card">
+          <strong>၅။ Instant Update (Link မပြောင်းဘဲ ပြင်နိုင်)</strong>
+          <p>ဧည့်သည်များထံ ပို့ပြီးနောက် အချိန်/နေရာ အပြောင်းအလဲရှိပါက Link အဟောင်းအတိုင်း ချက်ချင်း ပြင်ဆင် Update လုပ်ပေးနိုင်ပါသည်။</p>
+        </div>
+        <div class="q-card">
+          <strong>၆။ 2-Year Hosting &amp; Direct Gift Privacy</strong>
+          <p>ဖိတ်စာနှင့် အမှတ်တရများကို အနည်းဆုံး ၂ နှစ် မပျက်မစီး ထိန်းသိမ်းပေးပြီး မင်္ဂလာလက်ဖွဲ့ QR ကို ပွဲရှင်ကိုယ်ပိုင်အကောင့်ဖြင့်သာ တိုက်ရိုက်ချိတ်ပေးပါသည်။</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UPCOMING EVENTS -->
+  <section class="sec-alt">
+    <div class="sec" style="padding-top:48px; padding-bottom:48px;">
+      <div class="sec-head" style="margin-bottom:24px;">
+        <div class="sec-kicker">COMING SOON</div>
+        <h2 class="sec-title">မကြာခင် ထွက်မယ့် ပွဲတွေ</h2>
+        <p class="sec-desc">မင်္ဂလာဆောင်အပြင် အခြားမင်္ဂလာအခမ်းအနားများအတွက်လည်း ကြိုတင်မေးမြန်း အပ်နှံနိုင်ပါသည်။</p>
+      </div>
+      <div class="soon-grid">
+        <div class="soon-card">
+          <div><strong>ရှင်ပြု / နားသ အလှူ</strong><small>Novitiation &amp; Ear-Piercing</small></div>
+          <span class="soon-pill">SOON</span>
+        </div>
+        <div class="soon-card">
+          <div><strong>မင်္ဂလာဦး ဆွမ်းကပ်</strong><small>Merit-Making Ceremony</small></div>
+          <span class="soon-pill">SOON</span>
+        </div>
+        <div class="soon-card">
+          <div><strong>မွေးနေ့ ဖိတ်ကြားလွှာ</strong><small>Birthday Celebration</small></div>
+          <span class="soon-pill">SOON</span>
+        </div>
+        <div class="soon-card">
+          <div><strong>အိမ်တက်မင်္ဂလာ</strong><small>Housewarming</small></div>
+          <span class="soon-pill">SOON</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IN EVERY INVITATION (6 FEATURES) -->
+  <section class="sec" id="features">
+    <div class="sec-head">
+      <div class="sec-kicker">IN EVERY INVITATION</div>
+      <h2 class="sec-title">ဖိတ်စာ တစ်စောင်မှာ ပါဝင်မယ့်အရာများ</h2>
+      <p class="sec-desc">ဧည့်သည်တော်များ ဖုန်းဖြင့် အလွယ်တကူ ဖွင့်ကြည့်နိုင်ပြီး မြန်မာ့ကျက်သရေအပြည့် ခံစားရစေရန် စီစဉ်ထားပါသည်။</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat-card">
+        <div class="feat-ico">✉</div>
+        <h3>ဧည့်သည် နာမည်</h3>
+        <p>စာအိတ်ပေါ်မှာ ဧည့်သည်တစ်ယောက်ချင်းစီရဲ့ နာမည် သီးသန့်ပေါ်အောင် Link တစ်ခုတည်းနဲ့ ပေးပို့နိုင်ပါတယ်။</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-ico">✦</div>
+        <h3>စာအိတ် ဖွင့်ရတယ်</h3>
+        <p>တံဆိပ်ကို နှိပ်လိုက်တာနဲ့ ရွှေတံခါး/စာအိတ်ပွင့်ပြီး မင်္ဂလာဗီဒီယိုနဲ့ ဖိတ်စာ ထွက်လာပါမယ်။</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-ico">⌖</div>
+        <h3>မြေပုံ လမ်းညွှန်</h3>
+        <p>Google Maps ခလုတ်ကို တစ်ချက်နှိပ်ရုံနဲ့ မင်္ဂလာခန်းမ တည်နေရာဆီ တိုက်ရိုက်လမ်းညွှန်ပေးပါမယ်။</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-ico">◫</div>
+        <h3>ပြက္ခဒိန် မှတ်သားစနစ်</h3>
+        <p>ပွဲရက်ကို ဖုန်းပြက္ခဒိန်ထဲ တစ်ချက်နှိပ်ရုံနဲ့ သိမ်းဆည်းထားနိုင်လို့ မေ့မသွားအောင် သတိပေးပါမယ်။</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-ico">◈</div>
+        <h3>Link ပုံလေးနဲ့ ပေါ်မယ်</h3>
+        <p>Viber၊ Messenger၊ Facebook မှာ ပို့လိုက်တာနဲ့ စုံတွဲပုံနဲ့ ပန်းကနုတ် Link Preview ပုံလေး သပ်သပ်ရပ်ရပ် ပေါ်ပါမယ်။</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-ico">⚡</div>
+        <h3>ဖုန်းဟောင်းမှာလည်း မြန်</h3>
+        <p>ဘာ App မှ ဒေါင်းစရာမလိုဘဲ အင်တာနက် Data နည်းနည်းနဲ့ ဖုန်းတိုင်းမှာ ပေါ့ပေါ့ပါးပါး ပွင့်ပါတယ်။</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS (3 STEPS) -->
+  <section class="sec-alt">
+    <div class="sec">
+      <div class="sec-head">
+        <div class="sec-kicker">HOW IT WORKS</div>
+        <h2 class="sec-title">မှာယူပုံ အဆင့် (၃) ဆင့်</h2>
+        <p class="sec-desc">အလုပ်ရှုပ်စရာမလိုဘဲ ရိုးရှင်းမြန်ဆန်စွာ ဖန်တီးပေးပါတယ်။</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">၁</div>
+          <h3>အချက်အလက် ပို့</h3>
+          <p>ကြိုက်တဲ့ ဒီဇိုင်းနံပါတ်၊ စုံတွဲနာမည်၊ နှစ်ဖက်မိဘအမည်၊ ပွဲရက်၊ အချိန်၊ နေရာ နဲ့ ဓာတ်ပုံများ ပို့ပေးရုံပါပဲ။</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">၂</div>
+          <h3>ဒီဇိုင်း စစ်</h3>
+          <p>ဖိတ်စာ ဖန်တီးပြီး နမူနာ Link ပြပေးပါမယ်။ စာလုံးပေါင်း၊ စာသား၊ ဓာတ်ပုံ စိတ်ကြိုက်ပြင်ဆင်နိုင်ပါတယ်။</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">၃</div>
+          <h3>Link ရပြီ</h3>
+          <p>အတည်ပြုပြီးတာနဲ့ ဧည့်သည်တိုင်းဆီ သူ့နာမည်နဲ့ Viber၊ Messenger ကနေ ချက်ချင်း ဖိတ်ကြားနိုင်ပါပြီ။</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING PACKAGES -->
+  <section class="sec" id="packages">
+    <div class="sec-head">
+      <div class="sec-kicker">PACKAGES</div>
+      <h2 class="sec-title">ဝန်ဆောင်မှု ဈေးနှုန်းများ</h2>
+      <p class="sec-desc">ပွဲအမျိုးအစားနှင့် လိုအပ်ချက်အလိုက် စိတ်ကြိုက် Package ရွေးချယ်နိုင်ပါသည်။</p>
+    </div>
+    <div class="pkg-grid">
+      <!-- Classic -->
+      <div class="pkg-card">
+        <div class="pkg-title">ရိုးရိုး</div>
+        <div class="pkg-en">CLASSIC PACKAGE</div>
+        <div class="pkg-price" id="priceClassic">[ဈေးနှုန်း သတ်မှတ်ရန်]</div>
+        <ul class="pkg-list">
+          <li>ဒီဇိုင်း (၈) မျိုးထဲမှ စိတ်ကြိုက် (၁) မျိုး</li>
+          <li>စာအိတ်ဖွင့် Animation နှင့် မြန်မာ့ပန်းကနုတ်ဘောင်</li>
+          <li>ဧည့်သည်တိုင်းအတွက် နာမည်ပါ Link စနစ်</li>
+          <li>ဓာတ်ပုံ (၄) ပုံ + Google Maps + ပြက္ခဒိန်ခလုတ်</li>
+          <li>Viber / Messenger Link Preview ပုံစံ</li>
+        </ul>
+        <button type="button" class="btn-ghost" style="width:100%;" onclick="orderTheme('Classic Package')">ဒါလေး မှာမယ်</button>
+      </div>
+
+      <!-- Premium -->
+      <div class="pkg-card featured">
+        <div class="pkg-ribbon">RECOMMENDED · လူကြိုက်အများဆုံး</div>
+        <div class="pkg-title">Premium</div>
+        <div class="pkg-en">FULL EXPERIENCE PACKAGE</div>
+        <div class="pkg-price" id="pricePremium">[ဈေးနှုန်း သတ်မှတ်ရန်]</div>
+        <ul class="pkg-list">
+          <li>Classic မှာ ပါဝင်တာ အားလုံး အပါအဝင်</li>
+          <li>မင်္ဂလာဗီဒီယို + အမှတ်တရ ဓာတ်ပုံ (၈) ပုံ Gallery</li>
+          <li>နောက်ခံ မင်္ဂလာတေးဂီတ + Auto-Scroll စနစ်</li>
+          <li>ပွဲရက်အထိ Countdown + RSVP ဆုမွန်ကောင်းစာ</li>
+          <li>KBZPay / WavePay မင်္ဂလာလက်ဖွဲ့ QR ခလုတ်</li>
+          <li>ဧည့်သည် ၃၀၀ ထိ နာမည်စာရင်း Link ထုတ်ပေးခြင်း</li>
+        </ul>
+        <button type="button" class="btn-main" style="width:100%;" onclick="orderTheme('Premium Package')">ဒါလေး မှာမယ်</button>
+      </div>
+
+      <!-- Custom -->
+      <div class="pkg-card">
+        <div class="pkg-title">ကိုယ်ပိုင် ဒီဇိုင်း</div>
+        <div class="pkg-en">BESPOKE CUSTOM</div>
+        <div class="pkg-price" id="priceCustom">ညှိနှိုင်းဈေး</div>
+        <ul class="pkg-list">
+          <li>Premium မှာ ပါဝင်တာ အားလုံး အပါအဝင်</li>
+          <li>ကိုယ်ကြိုက်တဲ့ အရောင်၊ ပန်းကနုတ် ဒီဇိုင်းအသစ် သီးသန့်ဖန်တီး</li>
+          <li>စုံတွဲအတွက် သီးသန့် Monogram ဖယောင်းတံဆိပ်</li>
+          <li>AI မင်္ဂလာ Motion Video / ဓာတ်ပုံ ဖန်တီးပေးခြင်း</li>
+          <li>စိတ်ကြိုက် MP3 သီချင်း နှင့် ဘာသာစကား ၂ မျိုး (MM + EN)</li>
+        </ul>
+        <button type="button" class="btn-ghost" style="width:100%;" onclick="orderTheme('Custom Package')">မေးမြန်းမယ်</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ ACCORDION -->
+  <section class="sec-alt" id="faq">
+    <div class="sec">
+      <div class="sec-head">
+        <div class="sec-kicker">QUESTIONS</div>
+        <h2 class="sec-title">မေးလေ့ရှိတာတွေ</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q" onclick="toggleFaq(this)">ဧည့်သည်တွေ App ထည့်ရမလား? <span>+</span></button>
+          <div class="faq-a">မလိုပါဘူး။ ပေးပို့လိုက်တဲ့ Link ကို နှိပ်လိုက်ရုံနဲ့ ဖုန်းထဲက Browser မှာ တန်းပွင့်ပြီး ကြည့်ရှုနိုင်ပါတယ်။</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">ဘယ်နိုင်ငံကနေ မှာလို့ရလဲ? <span>+</span></button>
+          <div class="faq-a">မြန်မာ၊ ထိုင်း၊ စင်ကာပူ၊ ဂျပန်၊ ကိုရီးယား ဘယ်နိုင်ငံကမဆို အွန်လိုင်းကနေ အလွယ်တကူ မှာယူပြီး ကမ္ဘာအနှံ့က မိတ်ဆွေတွေဆီ ပို့ဖိတ်နိုင်ပါတယ်။</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">ဖိတ်စာပို့ပြီးမှ စာသား/အချိန် ပြင်လို့ရလား? <span>+</span></button>
+          <div class="faq-a">ရပါတယ်။ Link က အတူတူပဲ ကျန်နေမှာဖြစ်ပြီး အထဲက စာသား/အချိန်/နေရာကို ချက်ချင်း ပြင်ဆင်ပေးနိုင်ပါတယ်။ စက္ကူဖိတ်စာလို ပြန်ရိုက်စရာ မလိုပါဘူး။</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">မင်္ဂလာလက်ဖွဲ့ငွေကို ဘယ်လို လက်ခံလဲ? <span>+</span></button>
+          <div class="faq-a">ဖိတ်စာထဲမှာ ပွဲရှင်ရဲ့ ကိုယ်ပိုင် KBZPay / WavePay / ဘဏ်အကောင့် QR ကိုသာ တိုက်ရိုက်ပြပေးတာဖြစ်လို့ ငွေကို ကြားကနေ လုံးဝ မကိုင်ပါဘူး။</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">မင်္ဂလာဆောင် မဟုတ်တဲ့ တခြားပွဲတွေအတွက်ရော လုပ်ပေးလား? <span>+</span></button>
+          <div class="faq-a">လုပ်ပေးပါတယ်။ ရှင်ပြု၊ နားသ၊ မင်္ဂလာဦးဆွမ်းကပ်၊ မွေးနေ့ နဲ့ အိမ်တက်ပွဲတွေအတွက်လည်း စိတ်ကြိုက် ဖန်တီးပေးနေပါပြီ။</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- READY WHEN YOU ARE / CONTACT -->
+  <section class="sec" id="contact">
+    <div class="contact-box">
+      <div class="sec-kicker" style="color:#F3D98B;">READY WHEN YOU ARE</div>
+      <h2>ပွဲရက် နီးနေပြီလား?</h2>
+      <p>ကြိုက်တဲ့ ဒီဇိုင်းနံပါတ်နဲ့ ပွဲရက်ကို ပို့လိုက်ရုံပါပဲ။ ကျန်တာ အကုန် သပ်သပ်ရပ်ရပ် လုပ်ပေးပါမယ်။</p>
+      <div class="contact-grid">
+        <a href="#" id="linkViber" target="_blank" rel="noopener" class="c-btn c-viber">Viber ဖြင့် မှာရန်</a>
+        <a href="#" id="linkMessenger" target="_blank" rel="noopener" class="c-btn c-msg">Messenger ဖြင့် မှာရန်</a>
+        <a href="#" id="linkTelegram" target="_blank" rel="noopener" class="c-btn c-tg">Telegram ဖြင့် မှာရန်</a>
+        <a href="#" id="linkTikTok" target="_blank" rel="noopener" class="c-btn c-tt">TikTok ကြည့်ရန်</a>
+      </div>
+      <p id="contactSetupNotice" style="font-size:14px;color:#fff3d4;">ဆက်သွယ်ရန် အချက်အလက်များ မကြာမီ ထည့်သွင်းပါမည်။</p>
+      <div style="font-size:13px; color:#D8C09B;">မြန်မာ · ထိုင်း · စင်ကာပူ · ဂျပန် · ကိုရီးယား ဘယ်ကမဆို အွန်လိုင်းမှ မှာယူနိုင်ပါသည်။</div>
+    </div>
+  </section>
+
+  <footer>
+    <strong id="footerBrand" style="color:var(--burgundy);">ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို</strong> · DIGITAL INVITATION STUDIO · © 2026
+  </footer>
+
+  <!-- QUICK ORDER MODAL -->
+  <div class="modal-bg" id="orderModal" onclick="if(event.target===this) closeOrderModal()">
+    <div class="order-modal">
+      <button class="modal-x" onclick="closeOrderModal()">&times;</button>
+      <div class="sec-kicker" style="margin-bottom:2px;">QUICK ORDER</div>
+      <h3>ဖိတ်စာ အော်ဒါမှာယူရန်</h3>
+      <p style="font-size:13.5px; color:var(--muted);">အောက်ပါစာသားကို Copy ကူးပြီး Telegram တွင် ပေးပို့၍ မှာယူနိုင်ပါသည်။</p>
+      <div class="order-preview-msg" id="orderMsgBox"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <button type="button" class="btn-main" style="flex:1; padding:10px 14px;" onclick="copyOrderMsg()">စာသား Copy ကူးရန်</button>
+        <a href="#" id="modalMessengerBtn" target="_blank" rel="noopener" class="btn-ghost" style="flex:1; padding:10px 14px;">Messenger ပို့ရန်</a>
+        <a href="#" id="modalTelegramBtn" target="_blank" rel="noopener" class="btn-ghost" style="flex:1; padding:10px 14px;">Telegram ဖွင့်ရန်</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       ★ ဒီနေရာလေးတစ်ခုတည်းမှာ Brand နာမည်၊ ဖုန်း၊ Link နှင့် ဈေးနှုန်း ပြင်လိုက်ရုံနဲ့
+         ဝက်ဘ်ဆိုက်တစ်ခုလုံး အလိုအလျောက် ပြောင်းသွားပါမယ် ★
+       ===================================================================== */
+    const STUDIO_CONFIG = {
+      brandMyanmar: "ရွှေနေ့သစ် ဖိတ်စာစတူဒီယို",
+      brandEnglish: "SHWE NAE THIT · DIGITAL INVITATION STUDIO",
+      viberUrl: "viber://chat?number=%2B959XXXXXXXXX",
+      messengerUrl: "https://m.me/YOUR_FACEBOOK_PAGE",
+      telegramUrl: "https://t.me/ShweNaeThit01",
+      tiktokUrl: "https://www.tiktok.com/@YOUR_TIKTOK",
+      priceClassic: "[ဈေးနှုန်း သတ်မှတ်ရန်]",
+      pricePremium: "[ဈေးနှုန်း သတ်မှတ်ရန်]",
+      priceCustom: "[ကိုယ်ပိုင် ညှိနှိုင်းဈေး]"
+    };
+
+    const ENVELOPE_THEMES = [{"num": "01", "file": "theme-01-royal-gold.html", "mm": "ရွှေမြန်မာ ဂန္ထဝင်", "en": "Royal Burmese Gold", "badge": "TOP", "badge_cls": "b-top", "cat": "traditional", "cat_mm": "မြန်မာ့ရိုးရာ", "desc": "ကုန်းဘောင်ခေတ် ပြာသာဒ်ကနုတ်မုခ်ဦးနှင့် ရွှေတံခါးနှစ်ချပ်ဖွင့် ဂန္ထဝင်ဟန်", "og": "assets/og/og-theme-01.jpg", "env_bg": "#5A0E19", "env_flap": "#470A13", "env_accent": "#D8B342", "env_text": "#FDF7EB", "sw": ["#5B0E18", "#D4AF37", "#FDF8EE"]}, {"num": "02", "file": "theme-02-sage-botanical.html", "mm": "သဘာဝ စိမ်းနုရောင်", "en": "Sage Green & Botanical", "badge": "POPULAR", "badge_cls": "b-pop", "cat": "modern", "cat_mm": "နူးညံ့ ခေတ်မီ", "desc": "ယူကလစ်ရွက်နွယ် ပန်းကနုတ်များနှင့် အေးချမ်းလန်းဆန်းသော သဘာဝဟန်", "og": "assets/og/og-theme-02.jpg", "env_bg": "#48644D", "env_flap": "#3A523F", "env_accent": "#DFC07C", "env_text": "#F6FAF5", "sw": ["#5F7A61", "#F9FBF8", "#C5A467"]}, {"num": "03", "file": "theme-03-dusty-rose.html", "mm": "နှင်းဆီဖျော့ ရိုမန်းတစ်", "en": "Dusty Rose & Blush", "badge": "TOP", "badge_cls": "b-top", "cat": "modern", "cat_mm": "နူးညံ့ ခေတ်မီ", "desc": "နှင်းဆီပန်းခက် ကနုတ်ဇာပန်းများနှင့် နူးညံ့ချိုမြိန်သော ရိုမန်းတစ်ဟန်", "og": "assets/og/og-theme-03.jpg", "env_bg": "#9E5160", "env_flap": "#85414F", "env_accent": "#F1D4AA", "env_text": "#FFF8F9", "sw": ["#FDF2F4", "#B76E79", "#D4A373"]}, {"num": "04", "file": "theme-04-classic-ivory.html", "mm": "ဆင်စွယ်နှင့် ရှန်ပိန်ရောင်", "en": "Classic Ivory & Champagne", "badge": "CLASSIC", "badge_cls": "b-std", "cat": "modern", "cat_mm": "နူးညံ့ ခေတ်မီ", "desc": "မျဉ်းနုကနုတ် အနားသတ်နှင့် A & E Monogram တံဆိပ် Luxury ဟန်", "og": "assets/og/og-theme-04.jpg", "env_bg": "#EFE5D4", "env_flap": "#E2D3BB", "env_accent": "#9A7640", "env_text": "#3A2F25", "sw": ["#FAF6F0", "#E6D5B8", "#9E7B47"]}, {"num": "05", "file": "theme-05-emerald-luxury.html", "mm": "မြစိမ်းနှင့် ရွှေရောင်", "en": "Emerald & Gold Luxury", "badge": "LUXURY", "badge_cls": "b-lux", "cat": "luxury", "cat_mm": "ညနေခင်း Luxury", "desc": "မြစိမ်းရင့်နောက်ခံပေါ်မှ ရွှေဇဝါယွန်းထည်ကနုတ် တော်ဝင်ခမ်းနားဟန်", "og": "assets/og/og-theme-05.jpg", "env_bg": "#0A382B", "env_flap": "#07291F", "env_accent": "#E5C158", "env_text": "#F8F2E2", "sw": ["#083025", "#E5C158", "#F8F2E2"]}, {"num": "06", "file": "theme-06-navy-celestial.html", "mm": "နက်ပြာရောင် ခေတ်မီဟန်", "en": "Navy Blue & Silver Gold", "badge": "NEW", "badge_cls": "b-new", "cat": "luxury", "cat_mm": "ညနေခင်း Luxury", "desc": "ကြယ်တာရာ ငွေရွှေကနုတ်နှင့် ခံ့ညားတည်ငြိမ်သော ညနေခင်း ဧည့်ခံပွဲဟန်", "og": "assets/og/og-theme-06.jpg", "env_bg": "#112244", "env_flap": "#0B1730", "env_accent": "#DFC07C", "env_text": "#F4F7FC", "sw": ["#0E1B36", "#DFC07C", "#DCE4F2"]}, {"num": "07", "file": "theme-07-terracotta-bagan.html", "mm": "အုတ်ကြွပ်ရောင် နွေးထွေးဟန်", "en": "Terracotta & Bagan Rust", "badge": "HERITAGE", "badge_cls": "b-top", "cat": "traditional", "cat_mm": "မြန်မာ့ရိုးရာ", "desc": "ပုဂံမြေ ရှေးဟောင်းမုခ်ဦးကနုတ်နှင့် အချိတ်လှိုင်းအလှ နွေးထွေးဟန်", "og": "assets/og/og-theme-07.jpg", "env_bg": "#8E3A24", "env_flap": "#732D1B", "env_accent": "#E8B768", "env_text": "#FDF5EC", "sw": ["#A84A32", "#C88A3B", "#F7EDE2"]}, {"num": "08", "file": "theme-08-pastel-lavender.html", "mm": "ခရမ်းနုရောင် စိတ်ကူးယဉ်", "en": "Pastel Lavender & Lilac", "badge": "NEW", "badge_cls": "b-new", "cat": "modern", "cat_mm": "နူးညံ့ ခေတ်မီ", "desc": "တိမ်ပန်းကနုတ် ကြာပွင့်လွှာများနှင့် စိတ်ကူးယဉ်ဆန်သော မနက်ခင်းပွဲဟန်", "og": "assets/og/og-theme-08.jpg", "env_bg": "#795A9D", "env_flap": "#644785", "env_accent": "#EFE2FF", "env_text": "#FDFBFF", "sw": ["#F6F2FA", "#9B7EBD", "#DCE8F5"]}];
+
+    // Apply Studio Config
+    document.getElementById('brandTitle').textContent = STUDIO_CONFIG.brandMyanmar;
+    document.getElementById('brandSub').textContent = STUDIO_CONFIG.brandEnglish;
+    document.getElementById('footerBrand').textContent = STUDIO_CONFIG.brandMyanmar;
+    document.getElementById('priceClassic').textContent = STUDIO_CONFIG.priceClassic;
+    document.getElementById('pricePremium').textContent = STUDIO_CONFIG.pricePremium;
+    document.getElementById('priceCustom').textContent = STUDIO_CONFIG.priceCustom;
+    const contactLinks = [['linkViber',STUDIO_CONFIG.viberUrl],['linkMessenger',STUDIO_CONFIG.messengerUrl],['linkTelegram',STUDIO_CONFIG.telegramUrl],['linkTikTok',STUDIO_CONFIG.tiktokUrl],['modalMessengerBtn',STUDIO_CONFIG.messengerUrl],['modalTelegramBtn',STUDIO_CONFIG.telegramUrl]];
+    let configuredContacts = 0;
+    contactLinks.forEach(([id,url]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (!url || /YOUR_|XXXXXXXXX/.test(url)) { el.hidden = true; el.style.display = 'none'; }
+      else { el.href = url; if (!id.startsWith('modal')) configuredContacts++; }
+    });
+    document.getElementById('contactSetupNotice').hidden = configuredContacts > 0;
+
+    // 1. Hero 3D Envelope Open / Close
+    function toggleHeroEnvelope() {
+      const env = document.getElementById('heroEnvelope');
+      const hint = document.getElementById('envHintText');
+      const btn = document.getElementById('envToggleBtn');
+      const isOpen = env.classList.toggle('open');
+      hint.textContent = isOpen ? '✦ စာအိတ်ပွင့်ပြီး ဖိတ်စာ ထွက်လာပါပြီ' : '↑ တံဆိပ်ကို နှိပ်ကြည့်ပါ';
+      btn.textContent = isOpen ? 'စာအိတ် ပြန်ပိတ်ရန်' : 'စာအိတ် ဖွင့်ရန်';
+    }
+
+    function setHeroEnvelopeTheme(idx, btn) {
+      const t = ENVELOPE_THEMES[idx];
+      if (!t) return;
+      const env = document.getElementById('heroEnvelope');
+      env.style.setProperty('--env-bg', t.env_bg);
+      env.style.setProperty('--env-accent', t.env_accent);
+      env.style.setProperty('--env-text', t.env_text);
+      const poly = document.getElementById('envFlapPoly');
+      poly.setAttribute('fill', t.env_flap);
+      poly.setAttribute('stroke', t.env_accent);
+      const link = document.getElementById('heroCardOpenLink');
+      link.dataset.base = t.file;
+      updateGuestLinks();
+      document.querySelectorAll('.env-pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+
+    // 4. FAQ Toggle
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      item.classList.toggle('open');
+    }
+
+    // 5. Quick Order Modal
+    function orderTheme(itemName) {
+      const msg = `မင်္ဂလာပါခင်ဗျာ — ဒစ်ဂျစ်တယ် မင်္ဂလာဆောင်ဖိတ်စာ အော်ဒါမှာယူလိုပါတယ်။
+• ရွေးချယ်ထားသည်: ${itemName}
+• ပွဲရက်: 
+• စုံတွဲအမည်: `;
+      document.getElementById('orderMsgBox').textContent = msg;
+      document.getElementById('orderModal').classList.add('show');
+    }
+    function closeOrderModal() {
+      document.getElementById('orderModal').classList.remove('show');
+    }
+    function copyOrderMsg() {
+      const txt = document.getElementById('orderMsgBox').textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt);
+      alert('အော်ဒါစာသား Copy ကူးပြီးပါပြီ — Telegram တွင် Paste ချ၍ ပေးပို့နိုင်ပါသည်။');
+    }
+  </script>
 </body>
 </html>
 

@@ -25,6 +25,8 @@ h1,h2,h3,.brand-text strong { font-family:"Noto Serif Myanmar","Myanmar Text",se
 .env-reset-btn { color:#fff5da; border-color:#d5b772; }
 .sec-title { color:#57111f; }
 .design-card { border:1px solid #cbb077; border-radius:8px; background:#fffaf0; box-shadow:0 9px 28px #4a24151c; }
+.design-card[hidden] { display:none !important; }
+.sec-desc a { color:#7a192c; text-decoration-color:#b68b45; text-underline-offset:.25em; }
 .design-card:hover { border-color:#a47725; box-shadow:0 16px 36px #5a221b32; }
 .design-thumb { border:5px solid #ead5a5; outline:1px solid #a78645; outline-offset:-5px; }
 .design-body { border-top:2px solid #ac8745; }
