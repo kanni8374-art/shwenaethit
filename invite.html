@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="my">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#381019">
+  <meta name="description" content="သင်တို့ရဲ့မင်္ဂလာဖိတ်စာကို ကိုယ်တိုင်စိတ်ကြိုက်ပြင်ဆင်ပါ။">
+  <title>ဖိတ်စာပြင်ဆင်ရန် — ရွှေနေ့သစ်</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body class="editor-page">
+  <header class="site-header editor-header">
+    <a class="brand" href="index.html" aria-label="ရွှေနေ့သစ် မူလစာမျက်နှာ"><span class="brand-mark" aria-hidden="true">✦</span><span><strong>ရွှေနေ့သစ်</strong><small>မင်္ဂလာဖိတ်စာစတူဒီယို</small></span></a>
+    <a class="back-link" href="index.html">← ဒီဇိုင်းရွေးရန်</a>
+  </header>
+
+  <main class="editor-layout wrap">
+    <section class="editor-panel" aria-labelledby="editor-title">
+      <p class="eyebrow">YOUR WEDDING INVITATION</p>
+      <h1 id="editor-title">ဖိတ်စာကို<br><em>စိတ်ကြိုက်ပြင်ဆင်ပါ။</em></h1>
+      <p class="editor-intro">အောက်ပါအချက်အလက်တွေကို ဖြည့်လိုက်တာနဲ့ ညာဘက်က ဖိတ်စာပေါ်မှာ ချက်ချင်းပြောင်းလဲပြပါမယ်။</p>
+
+      <div class="theme-switch" role="group" aria-label="ဖိတ်စာဒီဇိုင်းရွေးချယ်ရန်">
+        <button type="button" class="theme-option" data-theme-choice="crimson">✦ ကြက်သွေးရွှေ</button>
+        <button type="button" class="theme-option" data-theme-choice="silver">✧ ညသန်းခေါင်ငွေ</button>
+      </div>
+
+      <form id="invite-form" class="invite-form">
+        <label>သတို့သားအမည်<input name="groom" data-field="groom" autocomplete="name" maxlength="45" required></label>
+        <label>သတို့သမီးအမည်<input name="bride" data-field="bride" autocomplete="name" maxlength="45" required></label>
+        <label>မိဘအမည် / ဖိတ်ကြားသူ<textarea name="hosts" data-field="hosts" rows="2" maxlength="140"></textarea></label>
+        <div class="form-row"><label>မင်္ဂလာရက်စွဲ<input name="date" data-field="date" maxlength="70"></label><label>အချိန်<input name="time" data-field="time" maxlength="40"></label></div>
+        <label>ပွဲကျင်းပမည့်နေရာ<input name="venue" data-field="venue" maxlength="110"></label>
+        <label>ဖိတ်ကြားစာတို<textarea name="message" data-field="message" rows="2" maxlength="140"></textarea></label>
+      </form>
+
+      <div class="editor-actions">
+        <button class="button button-dark" type="button" id="share-button">ဖိတ်စာလင့်ခ် မျှဝေမယ် <span aria-hidden="true">↗</span></button>
+        <button class="button button-light" type="button" id="print-button">Print / PDF ထုတ်</button>
+        <button class="text-button" type="button" id="reset-button">မူလစာသားအတိုင်း ပြန်စမယ်</button>
+      </div>
+      <p class="privacy-note" id="status-message" role="status" aria-live="polite">စာသားကို ဒီ browser ထဲမှာ အလိုအလျောက်သိမ်းထားပါတယ်။</p>
+    </section>
+
+    <section class="preview-panel" aria-label="မင်္ဂလာဖိတ်စာကို ကြိုတင်ကြည့်ရှုရန်">
+      <div class="preview-heading"><span>LIVE PREVIEW</span><span id="theme-label">CRIMSON &amp; GOLD</span></div>
+      <article class="invitation" id="invitation" data-theme="crimson">
+        <img class="invitation-art" id="invitation-art" src="assets/studio/art/wedding-10-crimson-gold.webp" alt="ကြက်သွေးနှင့်ရွှေရောင် မြန်မာ့ရိုးရာဖိတ်စာအလှဆင်ပုံ">
+        <div class="invitation-copy">
+          <p class="invite-kicker">ထိမ်းမြားမင်္ဂလာ</p>
+          <h2><span data-output="groom"></span><i>နှင့်</i><span data-output="bride"></span></h2>
+          <div class="invite-divider" aria-hidden="true"><span>✦</span></div>
+          <p class="invite-hosts" data-output="hosts"></p>
+          <p class="invite-announce">တို့၏ မင်္ဂလာအခမ်းအနားသို့<br>ကြွရောက်ချီးမြှင့်ပါရန် လေးစားစွာ ဖိတ်ကြားအပ်ပါသည်။</p>
+          <div class="invite-details"><p data-output="date"></p><p data-output="time"></p><p data-output="venue"></p></div>
+          <p class="invite-message" data-output="message"></p>
+        </div>
+      </article>
+      <p class="preview-tip">ဖိတ်စာလင့်ခ်မှာ ဖြည့်ထားတဲ့စာသားတွေပါဝင်မှာဖြစ်လို့ မျှဝေပြီးတာနဲ့ လက်ခံသူက အတူတူမြင်ရပါမယ်။</p>
+    </section>
+  </main>
+  <footer class="site-footer editor-footer"><a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">✦</span><span><strong>ရွှေနေ့သစ်</strong><small>အမှတ်တရနေ့တိုင်းအတွက်</small></span></a><span class="footer-year">© 2026</span></footer>
+</body>
+</html>
